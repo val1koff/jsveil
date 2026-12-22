@@ -123,9 +123,6 @@ class Program:
         for m in modules:
             for key, func in m.webpack_modules.items():
                 self.webpack.setdefault(key, func)
-        self.webpack_by_module: dict[Module, list[Func]] = {}
-        for wp in self.webpack.values():
-            self.webpack_by_module.setdefault(wp.module, []).append(wp)
         self.inline_classes: dict[int, Ref] = {}
         self.super_calls: list[Ref] = []
         self._class_names: dict[int, set[str]] | None = None
@@ -141,11 +138,7 @@ class Program:
                     self.super_calls.append(Ref(node, scope))
                 if name:
                     self.calls_by_name.setdefault(name, []).append(Ref(node, scope))
-        self.import_aliases: dict[str, set[str]] = {}
-        for m in modules:
-            for local, b in m.root.bindings.items():
-                if b.imported is not None:
-                    self.import_aliases.setdefault(b.imported[1], set()).add(local)
+        self._aliases: dict[tuple[str, int], set[str]] | None = None
         self._calls_opaque = False
         self._factories: dict[int, list[Ref]] | None = None
         self.late_props: dict[int, dict[str, tuple[Node, Scope]]] = {}  # object literal -> later writes
@@ -262,6 +255,10 @@ class Program:
             return self._alternatives([ref.child("right")], ref, depth)
         if t == "call_expression":
             return self._resolve_call(ref, depth) or [ref]
+        if t in FUNCTIONS and (func := ref.module.funcs.get(ref.node.id)) is not None and func.getter:
+            values = self._alternatives([Ref(n, s, ref.env) for n, s in func.returns[:4]], ref, depth)
+            # An unresolved call says less than the name of the property.
+            return [v for v in values if v.type != "call_expression"] or [ref]
         return [ref]
 
     def _argument(self, ref: Ref, index: int, depth: int) -> list[Ref]:
@@ -460,6 +457,16 @@ class Program:
                     fallback = choice.child("right")
                     if choice.type != "binary_expression" or self._operator(choice) != "||" or fallback is None:
                         continue
+                    given = choice.child("left")
+                    b = scope.lookup(given.text) if given is not None and given.type == "identifier" else None
+                    if (
+                        b is None
+                        or b.kind != "param"
+                        or b.func is not scope.func
+                        or b.func is None
+                        or b.func.params != 1
+                    ):
+                        continue
                     self.budget = 50
                     for r in self.resolve(fallback):
                         if r.node.id in r.module.classes:
@@ -486,7 +493,7 @@ class Program:
             env = {**env, init.node.id: provided}
         method = cls.methods.get(name)
         if method is not None:
-            return [Ref(method.node, method.scope, env)]
+            return self.resolve(Ref(method.node, method.scope, env), depth + 1)
         out: list[Ref] = []
         for node, scope in cls.fields.get(name, [])[:3]:
             out.extend(self.resolve(Ref(node, scope, env), depth + 1))
@@ -628,16 +635,15 @@ class Program:
                     ident = cls.node.child_by_field_name("name")
                     if ident is not None:
                         known.add(m.text(ident))
-                    known |= {k for k, (n, _) in m.exports.items() if n.id == node_id or m.text(n) in known}
-                    for name in list(known):
-                        known |= self.import_aliases.get(name, set())
+                    known |= self._public_names(m, node_id, known)
                     self._class_names.setdefault(init.node.id, set()).update(known)
-        out = [
-            site
-            for site in self.inline_classes.values()
-            if site.node.child_by_field_name("constructor") is not None and func in self.callees(site)
-        ]
+        out = []
+        for site in self.inline_classes.values():
+            self.budget = 200
+            if site.node.child_by_field_name("constructor") is not None and func in self.callees(site):
+                out.append(site)
         for site in self.super_calls:
+            self.budget = 200
             up = self.superclass(site.scope.cls) if site.scope.cls is not None else None
             if up is not None and self.constructor(up) is func:
                 out.append(site)
@@ -682,17 +688,16 @@ class Program:
 
     def call_sites(self, func: Func, limit: int = 2000) -> list[Ref]:
         """Every call in the program that provably reaches ``func``."""
-        names = set(func.names)
-        exports = func.module.exports.items()
-        names |= {
-            public for public, (node, _) in exports if node.id == func.node.id or func.module.text(node) in func.names
-        }
-        for name in list(names):
-            names |= self.import_aliases.get(name, set())
-        for wp in self.webpack_by_module.get(func.module, []):
-            names |= {
-                k for k, (n, _) in wp.webpack_exports.items() if n.id == func.node.id or wp.module.text(n) in func.names
-            }
+        names = func.names | self._public_names(func.module, func.node.id, func.names)
+        around: Scope | None = func.scope
+        while around is not None:  # the webpack module that contains the function
+            if around.is_function and around.func is not None and around.func.webpack_exports:
+                names |= {
+                    public
+                    for public, (node, _) in around.func.webpack_exports.items()
+                    if node.id == func.node.id or func.module.text(node) in func.names
+                }
+            around = around.parent
         out: list[Ref] = []
         if "constructor" in names:
             saved, saved_free = self.budget, set(self.free)
@@ -703,6 +708,22 @@ class Program:
             out.extend(self._sites_of(name).get(func.node.id, []))
         return out[:limit]
 
+    def _public_names(self, module: Module, node_id: int, names: set[str]) -> set[str]:
+        """What a function or class is called outside: its export names, and its names where it is imported."""
+        if self._aliases is None:
+            self._aliases = {}
+            for m in self.modules:
+                for local, b in m.root.bindings.items():
+                    target = self.find_module(b.imported[0], m) if b.imported is not None else None
+                    exported = self.export_of(target, b.imported[1]) if target is not None and b.imported else None
+                    if exported is not None:
+                        self._aliases.setdefault((exported.module.name, exported.node.id), set()).add(local)
+        out: set[str] = set()
+        for public, (node, _) in module.exports.items():
+            if node.id == node_id or module.text(node) in names:
+                out |= {public} | self._aliases.get((module.name, node.id), set())
+        return out
+
     def _sites_of(self, name: str) -> dict[int, list[Ref]]:
         """Calls spelled ``name``, grouped by the function they reach. Built once per name."""
         index = self._sites.get(name)
@@ -710,17 +731,22 @@ class Program:
             return index
         index = self._sites[name] = {}
         saved, saved_free = self.budget, set(self.free)
-        by_binding: dict[Binding, list[Func]] = {}
+        by_variable: dict[tuple[Binding, str], list[Func]] = {}
         for ref in self.calls_by_name.get(name, []):
             callee = ref.child("function") or ref.child("constructor")
-            b = callee.scope.lookup(name) if callee is not None and callee.type == "identifier" else None
+            if callee is None:
+                continue
+            # `name(...)` and `obj.name(...)` reach the same function wherever the same variable is used.
+            variable = callee.child("object") if callee.type == "member_expression" else callee
+            b = variable.scope.lookup(variable.text) if variable is not None and variable.type == "identifier" else None
             self.budget = 300
             if b is None:
-                funcs = self.callees(ref) if callee is not None and callee.type != "identifier" else []
+                funcs = self.callees(ref) if callee.type != "identifier" else []
             else:
-                if b not in by_binding:
-                    by_binding[b] = self.callees(ref)
-                funcs = by_binding[b]
+                key = (b, callee.type)
+                if key not in by_variable:
+                    by_variable[key] = self.callees(ref)
+                funcs = by_variable[key]
             for func in funcs:
                 index.setdefault(func.node.id, []).append(ref)
         self.budget, self.free = saved, saved_free

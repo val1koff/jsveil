@@ -1,4 +1,3 @@
-http://localhost:3000/api?module=1&apikey=1
 http://localhost:3000/api/Addresss
 http://localhost:3000/api/Addresss/
 http://localhost:3000/api/Addresss/1
@@ -85,3 +84,4 @@ http://localhost:3000/snippets/fixes
 http://localhost:3000/snippets/fixes/1
 http://localhost:3000/snippets/verdict
 http://localhost:3000/snippets/1
+http://localhost:3000/socket.io

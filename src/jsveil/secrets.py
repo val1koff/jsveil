@@ -57,8 +57,12 @@ RULES = [
     _r("Mapbox secret token", "high", "sk.eyJ", r"\bsk\.eyJ[\w-]{20,}\.[\w-]{20,}\b"),
     _r("Sentry DSN", "info", "@", r"https://[0-9a-f]{32}(?::[0-9a-f]{32})?@[\w.-]+/\d+", _PUBLIC),
     _r("Credentials in URL", "high", "@", r"\b(?:https?|postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqps?|ftp)://[^\s:/@\"'`{}$<>]{1,64}:[^\s:/@\"'`{}$<>]{3,64}@[\w.-]+\w(?::\d+)?(?:/[\w./?=&%-]*)?"),
+    _r("RPC provider key", "low", "infura.io alchemy.com alchemyapi.io ankr.com quiknode.pro", r"\bhttps?://[\w.-]*(?:infura\.io/v3|alchemy(?:api)?\.(?:com|io)/v2|ankr\.com/\w+|quiknode\.pro)/[\w-]{32,64}\b", "metered; check that the provider restricts it by origin"),
     _r("JWT", "medium", "eyJ", r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"),
 ]  # fmt: skip
+
+# Shared demo keys that ethers.js ships with: Ankr, Infura (v5 and v6) and Alchemy. Not the target's secret.
+_LIBRARY_KEYS = ("9f7d929b018cdffb", "84842078b0994663", "_gg7wSSi0KMBsdKn")
 
 _VALUE = re.compile(r"""(?<![=!<>])[:=]\s?(["'`])([^"'`\s\\]{8,256})\1""")
 _KEY_BEFORE = re.compile(r"""([A-Za-z_$][\w$.-]{0,60})["'`]?\s*$""")
@@ -68,6 +72,7 @@ _SECRET_KEY = re.compile(
     r"client_?secret|encryption_?key|signing_?key|bearer|credential|service_?key|admin_?key|_token$|^token$|Token$)",
     re.I,
 )
+_PASSWORD_KEY = re.compile(r"(passw(?:or)?d|pwd|secret)$", re.I)
 _PLACEHOLDER = re.compile(
     r"example|placeholder|changeme|\b(?:your|my)[_-]|xxxx|<|\$\{|dummy|sample|\bnull\b|undefined|redacted|\*{3}|0{8}|12345678|"
     r"lorem|abcdefgh|process\.env|__\w+__",
@@ -109,6 +114,17 @@ def _assignments(text: str) -> Iterator[tuple[int, str, str]]:
             yield m.start(2), key.group(1), m.group(2)
 
 
+def _is_worded_password(key: str, value: str) -> bool:
+    """``testingPassword = "IamUsedForTesting"``. Without a digit only the name of the key gives it away,
+    and labels (``password: "Contraseña"``) and component names (``ForgotPasswordView``) must stay out."""
+    name = _PASSWORD_KEY.search(key)
+    if name is None or re.search(r"[\d\s./(){}\[\],;<>]", value) or _PLACEHOLDER.search(value):
+        return False
+    humps = len(re.findall(r"[A-Z][a-z]", value)) + bool(re.match(r"[a-z]", value))
+    symbol = re.search(r"[!@#$%^&*+?]", value[1:])
+    return humps >= 2 and (bool(symbol) or name.group(1)[:4].lower() not in value.lower())
+
+
 def _is_generic_secret(key: str, value: str) -> bool:
     if not _SECRET_KEY.search(key) or _PLACEHOLDER.search(value) or CSS_MODULE.search(value):
         return False
@@ -141,7 +157,7 @@ def scan(module: Module) -> list[Secret]:
     found: dict[str, Secret] = {}
 
     def add(rule: str, severity: str, value: str, start: int, key: str = "", note: str = "") -> None:
-        if value not in found:
+        if value not in found and not any(k in value for k in _LIBRARY_KEYS):
             found[value] = Secret(rule, severity, value, module.location_at(offset(start)), key, note)
 
     for rule in RULES:
@@ -168,6 +184,8 @@ def scan(module: Module) -> list[Secret]:
         if value not in known and _is_generic_secret(key, value):
             severity = "medium" if re.search(r"passw|secret|private|pwd", key, re.I) else "low"
             add("Hard-coded credential", severity, value, start, key, "matched by name and entropy")
+        elif value not in known and _is_worded_password(key, value):
+            add("Hard-coded credential", "low", value, start, key, "matched by name only")
     return list(found.values())
 
 

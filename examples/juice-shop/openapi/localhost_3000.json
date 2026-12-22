@@ -11,37 +11,6 @@
     }
   ],
   "paths": {
-    "/api": {
-      "get": {
-        "summary": "GET /api",
-        "description": "Found by: fetch, request config\n\nSource: http://localhost:3000/chunk-efcD3uPo.js:2:118565\n\nBase URL comes from `baseUrl`; the target's own origin is assumed.",
-        "operationId": "get_api",
-        "responses": {
-          "default": {
-            "description": "Unknown response"
-          }
-        },
-        "x-jsveil-score": 100,
-        "parameters": [
-          {
-            "name": "module",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "apikey",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      }
-    },
     "/api/Addresss": {
       "get": {
         "summary": "GET /api/Addresss",
@@ -2472,6 +2441,22 @@
             },
             "example": "1"
           }
+        ]
+      }
+    },
+    "/socket.io": {
+      "get": {
+        "summary": "GET /socket.io",
+        "description": "Found by: string\n\nSource: http://localhost:3000/main.js:3506:38066\n\nThe code does not state the method; it is a guess.",
+        "operationId": "get_socket_io",
+        "responses": {
+          "default": {
+            "description": "Unknown response"
+          }
+        },
+        "x-jsveil-score": 50,
+        "tags": [
+          "websocket"
         ]
       }
     }

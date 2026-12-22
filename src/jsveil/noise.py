@@ -27,9 +27,8 @@ _ASSET = re.compile(
     r"wav|pdf|wasm|md|mdx|txt|vue|svelte|html?|py|rb|go|rs|java|sh|ya?ml|toml|lock|zip|gz|tar|proto|sql)$",
     re.I,
 )
-_MIME = re.compile(
-    r"^/?(?:application|audio|font|image|message|model|multipart|text|video|chemical)/[\w.+*{}-]+$", re.I
-)
+_MIME = re.compile(r"^/?(?:application|audio|font|image|message|model|multipart|text|video|chemical)/[\w.+*-]+$", re.I)
+_SOCKET = re.compile(r"^/(?:socket\.io|signalr|sockjs-node|cable)/?$")
 _DATE = re.compile(r"^/?(?:[DMYHhmsdy]{1,4}[/\-.: ]?){2,}$|^/(?:MM|DD|dd|YYYY|yyyy)/")
 _TIMEZONE = re.compile(
     r"^/?(?:Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific|Etc|US)/[A-Z]"
@@ -110,15 +109,17 @@ RULES: list[Rule] = [
     # What it looks like
     Rule(30, "value of a url option", lambda e: _bare(e) and not e.origin and e.context in _URL_CONTEXT),
     Rule(40, "API-style path", lambda e: _API.search(e.path) or hostname(e.origin).startswith("api.")),
+    Rule(40, "default path of a WebSocket library", lambda e: _bare(e) and _SOCKET.match(e.path)),
     Rule(20, "server-side extension", lambda e: _BACKEND_EXT.search(e.path)),
     Rule(10, "writes data", lambda e: e.method in ("POST", "PUT", "PATCH", "DELETE")),
     Rule(10, "has query or body parameters", _query),
     Rule(10, "templated path parameter", lambda e: "{" in e.path and len(_fixed(e)) >= 2),
     Rule(10, "sensitive keyword", lambda e: _SENSITIVE.search(e.path)),
-    # Known noise
-    Rule(-100, "MIME type", lambda e: _MIME.match(e.path)),
-    Rule(-100, "date format", lambda e: _DATE.match(e.path)),
-    Rule(-100, "time zone", lambda e: _TIMEZONE.match(e.path)),
+    # Known noise. fetch("/message/send"), fetch("/my") and fetch("/us/Orders") are requests, so what merely
+    # looks like a MIME type, a date or a time zone counts only while nothing is known to send it.
+    Rule(-100, "MIME type", lambda e: _bare(e) and _MIME.match(e.path)),
+    Rule(-100, "date format", lambda e: _bare(e) and _DATE.match(e.path)),
+    Rule(-100, "time zone", lambda e: _bare(e) and _TIMEZONE.match(e.path)),
     Rule(-100, "documentation or schema host", lambda e: matches(hostname(e.origin), REFERENCE)),
     Rule(-80, "static asset or source file", lambda e: _ASSET.search(e.path)),
     Rule(-80, "no readable path segment", _meaningless),
@@ -130,7 +131,7 @@ RULES: list[Rule] = [
     Rule(
         -40,
         "base URL prefix only",
-        lambda e: (e.open_ended or _bare(e)) and "{" not in e.path and not _specific(e),
+        lambda e: (e.open_ended or _bare(e)) and "{" not in e.path and not specific(e),
     ),
     Rule(-40, "documentation site", lambda e: _DOCS_HOST.match(hostname(e.origin))),
     Rule(-20, "found in third-party library code", lambda e: _bare(e) and e.vendor),
@@ -139,7 +140,8 @@ RULES: list[Rule] = [
 ]
 
 
-def _specific(e: Endpoint) -> list[str]:
+def specific(e: Endpoint) -> list[str]:
+    """Path segments that say more than ``/api/v1``."""
     return [s for s in _fixed(e) if not VERSION_SEGMENT.fullmatch(s)]
 
 
@@ -168,7 +170,7 @@ def tags(e: Endpoint) -> list[str]:
         out.append("graphql")
     if e.body_type == "multipart":
         out.append("file-upload")
-    if "WebSocket" in e.sinks or (e.origin or "").startswith("ws"):
+    if "WebSocket" in e.sinks or (e.origin or "").startswith("ws") or _SOCKET.match(e.path):
         out.append("websocket")
     for p in e.params:
         if p.location == "query" and re.fullmatch(

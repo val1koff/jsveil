@@ -59,7 +59,7 @@ def from_documents(program: Program, module: Module) -> list[GraphQLOperation]:
     for node, scope in module.objects:
         if b"OperationDefinition" not in module.src[node.start_byte : node.start_byte + 60]:
             continue
-        program.budget = 2000
+        program.budget = 5000
         ref = Ref(node, scope)
 
         def text_at(r: Ref, *path: str) -> str | None:
@@ -72,16 +72,24 @@ def from_documents(program: Program, module: Module) -> list[GraphQLOperation]:
                 return []
             return [found[0].at(c) for c in found[0].node.named_children]
 
+        def type_name(r: Ref) -> str:
+            """``[ID!]!`` is NonNullType(ListType(NonNullType(NamedType)))."""
+            kind, inner = text_at(r, "kind"), program.follow([r], ("type",), 0)
+            if kind == "NonNullType" and inner:
+                return type_name(inner[0]) + "!"
+            if kind == "ListType" and inner:
+                return f"[{type_name(inner[0])}]"
+            return text_at(r, "name", "value") or "Unknown"
+
         kind, name = text_at(ref, "operation"), text_at(ref, "name", "value")
         if kind is None or name is None:
             continue
         variables = {}
         for v in items(ref, "variableDefinitions"):
             var = text_at(v, "variable", "name", "value")
-            required = text_at(v, "type", "kind") == "NonNullType"
-            typ = text_at(v, "type", "name", "value") or text_at(v, "type", "type", "name", "value")
+            declared = program.follow([v], ("type",), 0)
             if var:
-                variables[var] = (typ or "Unknown") + ("!" if required else "")
+                variables[var] = type_name(declared[0]) if declared else "Unknown"
         fields = [f for s in items(ref, "selectionSet", "selections") if (f := text_at(s, "name", "value"))]
         signature = ", ".join(f"${k}: {v}" for k, v in variables.items())
         document = f"{kind} {name}{f'({signature})' if signature else ''} {{ {' '.join(fields)} }}"

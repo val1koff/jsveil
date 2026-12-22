@@ -24,9 +24,16 @@ class FetchError(Exception):
     pass
 
 
+class OutOfScope(FetchError):
+    def __init__(self, host: str):
+        super().__init__(f"it redirects to {host}, which is out of scope")
+        self.host = host
+
+
 @dataclass
 class FetchOptions:
     scope: list[str] = field(default_factory=list)
+    strict_scope: bool = False
     headers: dict[str, str] = field(default_factory=dict)
     proxy: str | None = None
     insecure: bool = False
@@ -58,7 +65,7 @@ class Crawler:
         self.target = target
         self.o = options
         self.progress = progress
-        self.scope = HostScope(target, options.scope)
+        self.scope = HostScope(target, options.scope, options.strict_scope)
         self.client = httpx.Client(
             headers={"User-Agent": f"jsveil/{__version__}", "Accept": "*/*"},
             proxy=options.proxy,
@@ -67,10 +74,14 @@ class Crawler:
         )
 
     def _get(self, url: str) -> _Response:
-        """GET with redirects followed by hand: credentials must never leave the target's domain."""
+        """GET with redirects followed by hand: neither requests nor credentials may leave the scope.
+
+        A redirect is the server's choice, and it could just as well name a cloud metadata address.
+        """
         for _ in range(6):
-            headers = self.o.headers if self.scope.contains(hostname(url)) else {}
-            with self.client.stream("GET", url, headers=headers) as r:
+            if not self.scope.contains(hostname(url)):
+                raise OutOfScope(hostname(url))
+            with self.client.stream("GET", url, headers=self.o.headers) as r:
                 if r.is_redirect:
                     url = urljoin(url, r.headers.get("location", ""))
                     if urlsplit(url).scheme not in ("http", "https"):
@@ -97,10 +108,14 @@ class Crawler:
     def _run(self) -> Collected:
         try:
             page = self._get(self.target)
+        except OutOfScope as exc:
+            hint = f"If that is a login page, pass a valid session with -H; otherwise add --scope {exc.host}."
+            raise FetchError(f"cannot fetch {self.target}: {exc}. {hint}") from exc
         except (httpx.HTTPError, httpx.InvalidURL, FetchError) as exc:
             raise FetchError(f"cannot fetch {self.target}: {exc}") from exc
         out = Collected(base_url=_origin(page.url))
-        self.scope = HostScope(page.url, [*self.o.scope, hostname(self.target)])
+        if hostname(page.url) != hostname(self.target):
+            out.warnings.append(f"The start page redirected to {hostname(page.url)}; that is the assumed API host.")
         if page.status >= 400:
             out.warnings.append(f"The start page answered HTTP {page.status}; results may be incomplete.")
 
@@ -138,7 +153,10 @@ class Crawler:
                     batch.append(clean)
                 queue = []
                 for url, result in zip(batch, pool.map(self._try, batch), strict=True):
-                    if isinstance(result, str) or result.status >= 400 or _is_html(result):
+                    if isinstance(result, OutOfScope):
+                        skipped.add(result.host)
+                        continue
+                    if isinstance(result, Exception) or result.status >= 400 or _is_html(result):
                         failures += 1
                         continue
                     self.progress(url)
@@ -167,7 +185,7 @@ class Crawler:
         texts = [t for u in inline if (t := discover.decode_data_uri(u)) is not None]
         exposed = []
         for url, r in zip(remote, pool.map(self._try, remote), strict=True):
-            if not isinstance(r, str) and r.status < 400 and r.text.lstrip()[:1] in "{)":
+            if not isinstance(r, Exception) and r.status < 400 and r.text.lstrip()[:1] in "{)":
                 texts.append(r.text)
                 exposed.append(url)
         files = {f.name: f for t in texts for f in discover.from_source_map(t)}
@@ -176,11 +194,11 @@ class Crawler:
             out.warnings.append(f"Source maps expose {len(files)} original source file(s){where}.")
         return list(files.values())
 
-    def _try(self, url: str) -> _Response | str:
+    def _try(self, url: str) -> _Response | Exception:
         try:
             return self._get(url)
         except (httpx.HTTPError, httpx.InvalidURL, FetchError) as exc:
-            return str(exc)
+            return exc
 
 
 def _decode(body: bytes, encoding: str | None) -> str:
@@ -201,7 +219,7 @@ def _is_html(r: _Response) -> bool:
     return head.startswith(("<!doctype html", "<html", "<head", "<!--")) or "text/html" in r.content_type
 
 
-def collect_local(path: Path, max_files: int = 5000) -> Collected:
+def collect_local(path: Path, max_files: int = 5000, max_bytes: int = 100_000_000) -> Collected:
     """Read scripts from a file or directory. No network."""
     out = Collected(base_url=None)
     if path.is_file():
@@ -216,8 +234,11 @@ def collect_local(path: Path, max_files: int = 5000) -> Collected:
         out.warnings.append(f"Read only the first {max_files} of {len(paths)} files.")
         paths = paths[:max_files]
     for p in paths:
-        text = p.read_text("utf-8", "replace")
         name = p.relative_to(root).as_posix()
+        if p.stat().st_size > max_bytes:
+            out.warnings.append(f"Skipped {name}: larger than {max_bytes // 1_000_000} MB.")
+            continue
+        text = p.read_text("utf-8", "replace")
         if p.suffix == ".map":
             out.files.extend(discover.from_source_map(text))
         elif not re.search(r"\.d\.[mc]?ts$", name):

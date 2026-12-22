@@ -48,3 +48,24 @@ def test_third_party_requests_are_separate() -> None:
 def test_tags() -> None:
     report = run('fetch("/api/admin/x");fetch("/api/login?redirect_uri="+u)')
     assert [e.tags for e in report.endpoints] == [["admin"], ["url-parameter"]]
+
+
+@pytest.mark.parametrize(
+    ("code", "path"),
+    [
+        ('fetch("/message/send",{method:"POST"})', "/message/send"),
+        ('fetch("/video/upload",{method:"POST"})', "/video/upload"),
+        ("fetch(`/image/${imageId}`)", "/image/{imageId}"),
+        ('fetch("/model/gpt-4")', "/model/gpt-4"),
+        ('fetch("/application/settings")', "/application/settings"),
+        ('fetch("/dms")', "/dms"),  # also spells a date format
+        ('axios.get("/US/Orders")', "/US/Orders"),  # also spells a time zone
+    ],
+)
+def test_requests_that_look_like_noise(code: str, path: str) -> None:
+    assert [e.path for e in run(code).endpoints] == [path]
+
+
+def test_socket_io_is_part_of_the_surface() -> None:
+    (e,) = run('const o={path:"/socket.io"}').endpoints
+    assert e.tags == ["websocket"]

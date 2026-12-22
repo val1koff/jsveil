@@ -7,10 +7,10 @@ import pytest
 
 from conftest import APP, Server, signature
 from jsveil.fetch import Crawler, FetchOptions, collect_local
-from jsveil.models import Report
+from jsveil.models import Report, SourceFile
 from jsveil.pipeline import Options, analyze
 
-BUILDS = ["src", "dist-esbuild", "dist-vite", "dist-webpack"]
+BUILDS = ["src", "dist-esbuild", "dist-vite", "dist-webpack", "dist-webpack-default"]
 BILLING = "https://billing.acme-demo.test/v1"
 EXPECTED = {
     "GET /api/internal/audit-log": {"since", "actor"},
@@ -39,7 +39,7 @@ def check(report: Report) -> None:
 
 @pytest.mark.parametrize("build", BUILDS)
 def test_local_build(build: str) -> None:
-    check(analyze(build, collect_local(APP / build).files, Options()))
+    check(analyze(build, collect_local(APP / build).files, Options(scope=["billing.acme-demo.test"])))
 
 
 @pytest.mark.parametrize("build", BUILDS[1:])
@@ -79,3 +79,26 @@ def test_source_map_is_analysed(server: Server) -> None:
     assert any("Source maps expose 1" in w for w in collected.warnings)
     report = analyze("x", collected.files, Options(collected.base_url))
     assert [e.path for e in report.endpoints] == ["/api/orders/{orderId}/cancel"]
+
+
+def test_bundle_and_its_original_source_tell_one_story() -> None:
+    """The bundle knows the inlined host, the source knows the names. Each request is listed once."""
+    report = analyze(
+        "x",
+        [
+            SourceFile("https://a.test/m.js", 'const b="https://a.test/v1";(e=>fetch(`${b}/users/${e}`))(u.x)'),
+            SourceFile("source://api.ts", "(userId: string) => fetch(`${process.env.API_URL}/users/${userId}`)"),
+        ],
+        Options("https://a.test"),
+    )
+    assert [signature(e) for e in report.endpoints] == ["GET https://a.test/v1/users/{userId}"]
+
+
+def test_webpack_exports_are_looked_up_in_their_own_module() -> None:
+    """Minified modules all have a local `a` exported as `Z`; callers of one must not count for another."""
+    modules = [f"{i}:(e,t,r)=>{{r.d(t,{{Z:()=>a}});function a(e){{return fetch('/api/m{i}'+e)}}}}" for i in range(3)]
+    calls = "9:(e,t,r)=>{var x=r(0),y=r(1);x.Z('/one');y.Z('/two')}"
+    code = "(()=>{var e={" + ",".join([*modules, calls]) + "}})()"
+    paths = {e.path for e in analyze("x", [SourceFile("m.js", code)], Options("https://a.test")).endpoints}
+    assert {"/api/m0/one", "/api/m1/two"} <= paths
+    assert not paths & {"/api/m0/two", "/api/m1/one", "/api/m2/one", "/api/m2/two"}

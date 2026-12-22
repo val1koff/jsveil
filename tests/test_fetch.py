@@ -1,3 +1,5 @@
+import base64
+import json
 from collections.abc import Callable
 from pathlib import Path
 
@@ -8,8 +10,8 @@ from jsveil import discover
 from jsveil.fetch import Crawler, FetchError, FetchOptions, collect_local
 
 
-def test_credentials_stay_on_the_target(make_server: Callable[[], Server], monkeypatch: pytest.MonkeyPatch) -> None:
-    """Custom headers must survive neither a cross-site script nor a cross-site redirect."""
+def test_requests_stay_in_scope(make_server: Callable[[], Server]) -> None:
+    """Neither a script tag nor a redirect may take the crawler, or its credentials, to another host."""
     app, other = make_server(), make_server()
     port = other.url.rsplit(":", 1)[1]
     elsewhere = f"http://localhost:{port}"  # another host name for the same machine
@@ -17,10 +19,41 @@ def test_credentials_stay_on_the_target(make_server: Callable[[], Server], monke
     app.add("/own.js", "", status=302, Location=f"{elsewhere}/moved.js")
     other.add("/moved.js", "1")
     other.add("/lib.js", "1")
-    Crawler(app.url, FetchOptions(headers={"Cookie": "session=1"})).run()
-    assert all(r.headers.get("Cookie") == "session=1" for r in app.log)
-    assert [r.path for r in other.log] == ["/moved.js"]  # lib.js is out of scope and never requested
-    assert all("Cookie" not in r.headers for r in other.log)
+    warnings = Crawler(app.url, FetchOptions(headers={"Cookie": "session=1"})).run().warnings
+    assert [r.headers.get("Cookie") for r in app.log] == ["session=1"] * 2
+    assert other.log == []
+    assert any("skipped" in w and "localhost" in w for w in warnings)
+    Crawler(app.url, FetchOptions(scope=["localhost"])).run()
+    assert {r.path for r in other.log} == {"/moved.js", "/lib.js"}
+
+
+def test_login_redirect_does_not_move_the_scope(make_server: Callable[[], Server]) -> None:
+    """An expired session sends the start page to an identity provider. Its scripts are not the target's."""
+    app, sso = make_server(), make_server()
+    login = f"http://localhost:{sso.url.rsplit(':', 1)[1]}/login"
+    app.add("/", "", status=302, Location=login)
+    with pytest.raises(FetchError, match=r"redirects to localhost.*--scope localhost"):
+        Crawler(app.url + "/", FetchOptions(headers={"Authorization": "Bearer x"})).run()
+    assert sso.log == []
+
+
+def test_source_maps_in_every_place(server: Server) -> None:
+    def source_map(name: str) -> str:
+        return json.dumps({"version": 3, "sources": [name], "sourcesContent": [f'fetch("/api/{name}")']})
+
+    inline = base64.b64encode(source_map("inline.ts").encode()).decode()
+    sections = {"version": 3, "sections": [{"map": json.loads(source_map("part.ts"))}, {"url": "x"}]}
+    server.add("/", "".join(f'<script src="/{n}.js"></script>' for n in ("a", "b", "c", "d")), "text/html")
+    server.add("/a.js", f"1\n//# sourceMappingURL=data:application/json;base64,{inline}")
+    server.add("/b.js", "1\n//# sourceMappingURL=b.map")
+    server.add("/b.map", json.dumps(sections), "application/json")
+    server.add("/c.js", "1", SourceMap="/header.map")
+    server.add("/header.map", source_map("header.ts"), "application/json")
+    server.add("/d.js", "1")
+    server.add("/d.js.map", source_map("probed.ts"), "application/json")
+    files = Crawler(server.url + "/", FetchOptions(probe_maps=True)).run().files
+    originals = {f.name for f in files if f.origin == "sourcemap"}
+    assert originals == {f"source://{n}.ts" for n in ("inline", "part", "header", "probed")}
 
 
 def test_out_of_scope_hosts_are_reported(server: Server) -> None:
@@ -86,4 +119,7 @@ def test_local_directory(tmp_path: Path) -> None:
     (tmp_path / "node_modules" / "dep.js").write_text("1")
     (tmp_path / "types.d.ts").write_text("1")
     (tmp_path / "app.js").write_text("1")
-    assert [f.name for f in collect_local(tmp_path).files] == ["app.js"]
+    (tmp_path / "huge.js").write_text("1" * 99)
+    collected = collect_local(tmp_path, max_bytes=50)
+    assert [f.name for f in collected.files] == ["app.js"]
+    assert any("huge.js" in w for w in collected.warnings)

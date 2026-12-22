@@ -42,6 +42,7 @@ class Func:
     params: int = 0
     returns: list[tuple[Node, Scope]] = field(default_factory=list)
     webpack_exports: dict[str, tuple[Node, Scope]] = field(default_factory=dict)
+    getter: bool = False  # reading the property runs the function
 
 
 @dataclass(eq=False)
@@ -166,6 +167,7 @@ class _Indexer:
         self.pending_webpack: list[tuple[str, Node]] = []
         self.names: dict[int, str] = {}
         self.es5_names: dict[int, str] = {}
+        self.es5_getters: list[int] = []
         self.concat_top: Node | None = None
         self.concat_end = -1
 
@@ -258,6 +260,9 @@ class _Indexer:
         for node_id, name in (*self.names.items(), *self.es5_names.items()):
             if node_id in self.m.funcs:
                 self.m.funcs[node_id].names.add(name)
+        for node_id in self.es5_getters:
+            if node_id in self.m.funcs:
+                self.m.funcs[node_id].getter = True
 
     def name_value(self, value: Node, name: str) -> None:
         """Remember what a function expression is called, to find its call sites later."""
@@ -337,6 +342,7 @@ class _Indexer:
             text = self.text(name)
             func.names.add(text)
             if kind == "method_definition":
+                func.getter = any(c.type == "get" for c in node.children)
                 if scope.cls is not None and node.parent and node.parent.type == "class_body":
                     scope.cls.methods.setdefault(text, func)
             else:
@@ -531,7 +537,7 @@ class _Indexer:
         self.m.calls.append((node, scope))
 
     def es5_class(self, args: list[Node], scope: Scope) -> None:
-        """Babel's ``_createClass(Foo, [{key: "bar", value: function () {}}])``."""
+        """Babel's ``_createClass(Foo, [{key: "bar", value: function () {}}, {key: "baz", get: ...}])``."""
         if len(args) < 2 or args[0].type != "identifier" or args[1].type != "array":
             return
         for item in args[1].named_children:
@@ -540,9 +546,13 @@ class _Indexer:
                 for c in item.named_children
                 if (k := c.child_by_field_name("key")) and (v := c.child_by_field_name("value"))
             }
-            key, value = fields.get("key"), fields.get("value")
-            if key is None or value is None or key.type not in STRINGS:
-                return
+            key, value = fields.get("key"), fields.get("value") or fields.get("get")
+            if key is None or key.type not in STRINGS:
+                return  # not a list of property descriptors
+            if value is None:
+                continue  # a setter
+            if "value" not in fields:
+                self.es5_getters.append(value.id)
             name = self.text(key)[1:-1]
             self.pending_props.append((scope, self.text(args[0]), name, value))
             self.es5_names[value.id] = name

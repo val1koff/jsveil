@@ -2,6 +2,8 @@
   "schema": 1,
   "target": "http://localhost:3000",
   "base_url": "http://localhost:3000",
+  "scope": [],
+  "strict_scope": false,
   "files": [
     "http://localhost:3000#inline-1",
     "http://localhost:3000#inline-2",
@@ -33,17 +35,6 @@
       "path": "/api",
       "params": [
         {
-          "name": "argument",
-          "in": "body",
-          "type": "string",
-          "example": "value"
-        },
-        {
-          "name": "value",
-          "in": "body",
-          "type": "array"
-        },
-        {
           "name": "module",
           "in": "query",
           "type": "string"
@@ -54,8 +45,9 @@
           "type": "string"
         }
       ],
-      "body_type": "json",
+      "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -84,6 +76,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -148,6 +141,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -178,6 +172,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -208,6 +203,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -278,6 +274,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -320,6 +317,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -350,6 +348,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -380,6 +379,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -415,6 +415,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -440,6 +441,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -483,6 +485,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -513,6 +516,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -543,6 +547,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -585,6 +590,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -622,6 +628,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -646,6 +653,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -674,6 +682,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -697,6 +706,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -746,6 +756,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -776,6 +787,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -800,6 +812,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -834,6 +847,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -859,6 +873,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -892,6 +907,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -928,6 +944,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -953,6 +970,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -987,6 +1005,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1012,6 +1031,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1060,6 +1080,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1100,6 +1121,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1124,6 +1146,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1172,6 +1195,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1205,6 +1229,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1242,6 +1267,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1266,6 +1292,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 50,
       "reasons": [
         "+20 bare string",
@@ -1299,6 +1326,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 70,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1331,6 +1359,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1371,6 +1400,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1395,6 +1425,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1428,6 +1459,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1452,6 +1484,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1480,6 +1513,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1511,6 +1545,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1567,6 +1602,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1603,6 +1639,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1627,6 +1664,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1655,6 +1693,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1679,6 +1718,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1701,6 +1741,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1729,6 +1770,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1753,6 +1795,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1781,6 +1824,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1811,6 +1855,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1835,6 +1880,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1857,6 +1903,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1891,6 +1938,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1915,6 +1963,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1937,6 +1986,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1970,6 +2020,7 @@
       ],
       "body_type": "multipart",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -1996,6 +2047,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2018,6 +2070,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2040,6 +2093,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2073,6 +2127,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2098,6 +2153,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2129,6 +2185,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2162,6 +2219,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2197,6 +2255,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2221,6 +2280,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2254,6 +2314,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2289,6 +2350,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2319,6 +2381,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2349,6 +2412,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2378,6 +2442,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2417,6 +2482,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2448,6 +2514,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2471,6 +2538,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2493,6 +2561,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2521,6 +2590,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2544,6 +2614,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2585,6 +2656,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2622,6 +2694,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2649,6 +2722,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2692,6 +2766,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2740,6 +2815,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2773,6 +2849,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2806,6 +2883,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2832,6 +2910,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2866,6 +2945,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2890,6 +2970,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2912,6 +2993,7 @@
       "params": [],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2940,6 +3022,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -2971,6 +3054,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3002,6 +3086,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3037,6 +3122,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 80,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3066,6 +3152,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 70,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3099,6 +3186,7 @@
       ],
       "body_type": "json",
       "third_party": false,
+      "vendor": false,
       "score": 80,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3128,6 +3216,7 @@
       ],
       "body_type": null,
       "third_party": false,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+60 passed to an HTTP client"
@@ -3138,6 +3227,33 @@
       ],
       "locations": [
         "http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:4431"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": null,
+      "base_expression": null,
+      "path": "/socket.io",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "vendor": false,
+      "score": 50,
+      "reasons": [
+        "+20 bare string",
+        "+40 default path of a WebSocket library",
+        "-10 single segment"
+      ],
+      "tags": [
+        "websocket"
+      ],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3506:38066",
+        "http://localhost:3000/main.js:3506:42265"
       ]
     }
   ],
@@ -3151,6 +3267,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+20 bare string",
@@ -3192,6 +3309,7 @@
       ],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 70,
       "reasons": [
         "+20 bare string",
@@ -3217,6 +3335,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 50,
       "reasons": [
         "+20 bare string",
@@ -3240,6 +3359,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 80,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3268,6 +3388,7 @@
       ],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3291,6 +3412,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+20 bare string",
@@ -3315,6 +3437,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+20 bare string",
@@ -3337,6 +3460,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+20 bare string",
@@ -3359,6 +3483,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+20 bare string",
@@ -3381,6 +3506,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+20 bare string",
@@ -3403,6 +3529,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 60,
       "reasons": [
         "+20 bare string",
@@ -3425,6 +3552,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 50,
       "reasons": [
         "+20 bare string",
@@ -3448,6 +3576,7 @@
       "params": [],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 50,
       "reasons": [
         "+20 bare string",
@@ -3483,6 +3612,7 @@
       ],
       "body_type": null,
       "third_party": true,
+      "vendor": false,
       "score": 100,
       "reasons": [
         "+60 passed to an HTTP client",
@@ -3549,7 +3679,16 @@
     "/wallet-web3",
     "/web3-sandbox"
   ],
-  "secrets": [],
+  "secrets": [
+    {
+      "rule": "Hard-coded credential",
+      "severity": "low",
+      "key": "testingPassword",
+      "value": "IamUse…ing (17 chars)",
+      "note": "matched by name only",
+      "location": "http://localhost:3000/main.js:6482:4848"
+    }
+  ],
   "filtered": [
     {
       "method": "GET",
@@ -3699,16 +3838,6 @@
         "-10 single segment"
       ],
       "location": "http://localhost:3000/main.js:3506:17456"
-    },
-    {
-      "method": "GET",
-      "url": "/socket.io",
-      "score": 10,
-      "reasons": [
-        "+20 bare string",
-        "-10 single segment"
-      ],
-      "location": "http://localhost:3000/main.js:3506:38066"
     },
     {
       "method": "GET",
@@ -4276,7 +4405,6 @@
       "score": 0,
       "reasons": [
         "+20 bare string",
-        "-100 MIME type",
         "-30 used for navigation or as a link",
         "-10 single segment"
       ],

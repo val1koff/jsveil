@@ -88,6 +88,7 @@ class Endpoint:
             "params": [p.to_dict() for p in self.params],
             "body_type": self.body_type,
             "third_party": self.third_party,
+            "vendor": self.vendor,
             "score": self.score,
             "reasons": self.reasons,
             "tags": self.tags,
@@ -159,6 +160,8 @@ class SourceFile:
 class Report:
     target: str
     base_url: str | None
+    scope: list[str] = field(default_factory=list)  # hosts added by the user
+    strict_scope: bool = False
     files: list[str] = field(default_factory=list)
     endpoints: list[Endpoint] = field(default_factory=list)
     third_party: list[Endpoint] = field(default_factory=list)
@@ -173,6 +176,8 @@ class Report:
             "schema": 1,
             "target": self.target,
             "base_url": self.base_url,
+            "scope": self.scope,
+            "strict_scope": self.strict_scope,
             "files": self.files,
             "endpoints": [e.to_dict() for e in self.endpoints],
             "third_party": [e.to_dict() for e in self.third_party],

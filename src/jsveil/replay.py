@@ -1,7 +1,7 @@
 """Send the recovered requests through a proxy, so Burp's site map and history fill up.
 
 This is the only part of jsveil that talks to the API itself. It sends GET, HEAD and OPTIONS unless told
-otherwise, because a guessed DELETE is still a DELETE.
+otherwise, because a guessed DELETE is still a DELETE, and it checks the scope again on its own.
 """
 
 from __future__ import annotations
@@ -16,9 +16,13 @@ import httpx
 
 from jsveil import __version__
 from jsveil.export.burp import PLACEHOLDER_ORIGIN, concrete_path, origin_of
+from jsveil.hosts import HostScope, hostname
 from jsveil.models import Endpoint, Param, Report
 
 SAFE = {"GET", "HEAD", "OPTIONS"}
+_STREAMS = {"WebSocket", "EventSource"}
+_TIMEOUT = 20.0
+_MAX_BODY = 5_000_000
 
 
 @dataclass
@@ -38,7 +42,8 @@ def load(text: str) -> Report:
     def param(p: dict[str, Any]) -> Param:
         return Param(p["name"], p["in"], p["type"], p.get("example"), [param(c) for c in p.get("children", [])])
 
-    report = Report(target=raw["target"], base_url=raw["base_url"])
+    # Reports from older versions carry no scope; the base URL's own site is all they allow.
+    report = Report(raw["target"], raw["base_url"], raw.get("scope", []), raw.get("strict_scope", False))
     for e in raw["endpoints"]:
         report.endpoints.append(
             Endpoint(
@@ -50,6 +55,7 @@ def load(text: str) -> Report:
                 body_type=e["body_type"],
                 sinks=set(e["sinks"]),
                 method_inferred=e["method_inferred"],
+                vendor=e.get("vendor", False),
             )
         )
     return report
@@ -64,9 +70,12 @@ def _sample(p: Param) -> Any:
 
 
 def plan(report: Report, unsafe: bool = False) -> Iterator[PlannedRequest]:
+    scope = HostScope(report.base_url, report.scope, report.strict_scope)
     for e in report.endpoints:
         origin = origin_of(e, report)
-        if origin is None or origin == PLACEHOLDER_ORIGIN or "WebSocket" in e.sinks:
+        if origin is None or origin == PLACEHOLDER_ORIGIN or e.sinks & _STREAMS:
+            continue
+        if not scope.contains(hostname(origin)):
             continue
         if e.method not in SAFE and not unsafe:
             continue
@@ -81,6 +90,19 @@ def plan(report: Report, unsafe: bool = False) -> Iterator[PlannedRequest]:
         yield r
 
 
+def _send(client: httpx.Client, r: PlannedRequest, headers: dict[str, str]) -> int:
+    """Status code of the answer. The body is read for the proxy's history, but never without end."""
+    deadline = time.monotonic() + _TIMEOUT
+    size = 0
+    with client.stream(r.method, r.url, headers={**r.headers, **headers}, json=r.json, data=r.data) as response:
+        if "event-stream" not in response.headers.get("content-type", ""):
+            for chunk in response.iter_raw():
+                size += len(chunk)
+                if size > _MAX_BODY or time.monotonic() > deadline:
+                    break
+    return response.status_code
+
+
 def run(
     requests: list[PlannedRequest],
     proxy: str | None,
@@ -91,7 +113,7 @@ def run(
     """Send the requests one by one. Returns how many got an answer."""
     # Burp re-signs TLS with its own CA, so verification cannot succeed behind it.
     client = httpx.Client(
-        proxy=proxy, verify=proxy is None, timeout=20, headers={"User-Agent": f"jsveil/{__version__}"}
+        proxy=proxy, verify=proxy is None, timeout=_TIMEOUT, headers={"User-Agent": f"jsveil/{__version__}"}
     )
     answered = 0
     with client:
@@ -99,12 +121,12 @@ def run(
             if i and delay:
                 time.sleep(delay)
             try:
-                response = client.request(r.method, r.url, headers={**r.headers, **headers}, json=r.json, data=r.data)
+                status = _send(client, r, headers)
             except (httpx.HTTPError, httpx.InvalidURL, ValueError, UnicodeError) as exc:
                 report(r, f"failed: {exc}")
                 if isinstance(exc, (httpx.ProxyError, httpx.ConnectError)) and proxy and answered == 0:
                     break  # the proxy itself is down
                 continue
             answered += 1
-            report(r, str(response.status_code))
+            report(r, str(status))
     return answered

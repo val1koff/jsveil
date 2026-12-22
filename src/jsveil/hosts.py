@@ -2,18 +2,15 @@
 
 from __future__ import annotations
 
+from functools import cache
 from urllib.parse import urlsplit
 
-_MULTI_SUFFIX = {
-    "ac", "co", "com", "edu", "gob", "gov", "gouv", "ltd", "me", "mil", "msk", "net", "ne", "nom", "or", "org",
-    "plc", "sch",
-}  # fmt: skip
+from publicsuffixlist import PublicSuffixList
 
-# Shared platforms: a.vercel.app and b.vercel.app are different owners.
-_SHARED = {
-    "vercel.app", "netlify.app", "github.io", "herokuapp.com", "pages.dev", "workers.dev", "web.app",
-    "firebaseapp.com", "azurewebsites.net", "cloudfront.net", "amazonaws.com", "onrender.com", "fly.dev",
-    "supabase.co", "blob.core.windows.net", "appspot.com", "run.app", "ngrok.io", "surge.sh",
+# Every subdomain is a different customer, but the Public Suffix List does not say so.
+_TENANTS = {
+    "auth0.com", "okta.com", "oktapreview.com", "onelogin.com", "atlassian.net", "zendesk.com", "freshdesk.com",
+    "salesforce.com", "force.com", "service-now.com", "sharepoint.com", "slack.com", "amazonaws.com", "run.app",
 }  # fmt: skip
 
 THIRD_PARTY = {
@@ -52,18 +49,18 @@ def hostname(url: str | None) -> str:
     return (urlsplit(url if "//" in url else "//" + url).hostname or "").lower()
 
 
+@cache
+def _suffixes() -> PublicSuffixList:
+    return PublicSuffixList()  # bundled with the package, never downloaded
+
+
+@cache
 def site(host: str) -> str:
-    """Registrable domain, close enough for scoping without the public suffix list."""
-    parts = host.lower().strip(".").split(".")
-    if len(parts) <= 2 or parts[-1].isdigit() or ":" in host:
-        return host.lower()
-    for shared in _SHARED:
-        if host.endswith("." + shared):
-            keep = len(shared.split(".")) + 1
-            return ".".join(parts[-keep:])
-    if len(parts[-1]) == 2 and parts[-2] in _MULTI_SUFFIX:
-        return ".".join(parts[-3:])
-    return ".".join(parts[-2:])
+    """The part of a host name that has one owner: ``acme.co.uk``, but ``bucket.s3.amazonaws.com``."""
+    host = host.lower().strip(".")
+    if ":" in host or host.rpartition(".")[2].isdigit() or matches(host, _TENANTS):
+        return host
+    return _suffixes().privatesuffix(host) or host
 
 
 def matches(host: str, domains: set[str] | list[str]) -> bool:
@@ -75,16 +72,24 @@ def is_local(host: str) -> bool:
 
 
 class HostScope:
-    """In scope: the target's own site plus whatever the user added explicitly."""
+    """In scope: the target's own site plus whatever the user added explicitly.
 
-    def __init__(self, base_url: str | None, extra: list[str] | None = None):
+    ``strict`` narrows both to exact host names; ``*.example.com`` still means every subdomain.
+    Without a target nothing is in scope by default: a bundle names plenty of other people's hosts.
+    """
+
+    def __init__(self, base_url: str | None, extra: list[str] | None = None, strict: bool = False):
         self.base_host = hostname(base_url)
-        self.extra = [h.lower().removeprefix("*.") for h in extra or []]
+        self.strict = strict
+        self.exact: set[str] = set()
+        self.domains: set[str] = set()
+        for entry in extra or []:
+            name = entry.lower().removeprefix("*.")
+            (self.exact if strict and name == entry.lower() else self.domains).add(name)
 
     def contains(self, host: str) -> bool:
-        if matches(host, self.extra):
+        if not host:
+            return False
+        if host == self.base_host or host in self.exact or matches(host, self.domains):
             return True
-        if self.base_host:
-            return host == self.base_host or site(host) == site(self.base_host)
-        # Local files without a target: accept everything that is not a well-known third party.
-        return not matches(host, THIRD_PARTY) and not matches(host, REFERENCE)
+        return bool(self.base_host) and not self.strict and site(host) == site(self.base_host)

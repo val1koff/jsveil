@@ -73,3 +73,14 @@ def test_files(report: Report, tmp_path: Path) -> None:
         "report.md",
         "report.json",
     }
+
+
+def test_library_base_url_is_not_the_target() -> None:
+    """ethers.js calls `${baseUrl}/api?module=...` on Etherscan, not on whoever bundles it."""
+    report = run("class E{f(m){return fetch(`${this.baseUrl}/api?module=${m}`)}}")
+    assert len(report.endpoints) == 1
+    assert burp.urls(report) == []
+    assert openapi.build(report) == {}
+    assert burp.urls(run("class E{f(){return fetch(`${this.baseUrl}/users/list`)}}")) == [
+        "https://app.acme.test/users/list"
+    ]
