@@ -1,6 +1,6 @@
 import pytest
 
-from conftest import found, params, run
+from conftest import found, params, run, signature
 
 
 @pytest.mark.parametrize(
@@ -220,3 +220,57 @@ def test_example_values_travel_through_two_wrappers() -> None:
     """
     (endpoint,) = run(code).endpoints
     assert [p.example for p in endpoint.params if p.name == "role"] == ["owner"]
+
+
+def test_es5_class_with_accessors() -> None:
+    """Methods after a getter or setter were lost once."""
+    code = """
+      var A=function(){function e(){}return _createClass(e,[{key:"root",get:function(){return "/api/v3"}},
+        {key:"mode",set:function(t){}},{key:"drop",value:function(p){return fetch(p,{method:"DELETE"})}}]),e}();
+      var a=new A;a.drop("/api/users/42");fetch(a.root+"/teams");
+    """
+    assert found(code) == ["DELETE /api/users/42", "GET /api/v3/teams"]
+
+
+def test_getters_are_evaluated() -> None:
+    code = 'class C{get root(){return "/api/v3"}list(){return fetch(this.root+"/teams")}}'
+    assert found(code) == ["GET /api/v3/teams"]
+    assert found('const c={get root(){return "/api/v3"}};fetch(c.root+"/teams")') == ["GET /api/v3/teams"]
+
+
+def test_huge_body_does_not_cost_the_base_url() -> None:
+    fields = ",".join(f"k{i}:{{a:x{i},b:[1],c:{{d:y{i},...z{i}}}}}" for i in range(900))
+    report = run(
+        f"""const api=axios.create({{baseURL:"https://api.acme.test/v2"}});const big={{{fields}}};
+        api.post("/orders",big)"""
+    )
+    assert [signature(e) for e in report.endpoints] == ["POST https://api.acme.test/v2/orders"]
+
+
+def test_get_request_has_no_body() -> None:
+    report = run('fetch("/api/a/b",{method:"GET",body:{name:1}})')
+    assert params(report, "body") == {"GET /api/a/b": []}
+
+
+def test_graphql_document_variable_types() -> None:
+    def typ(*wrappers: str) -> str:
+        out = '{kind:"NamedType",name:{kind:"Name",value:"ID"}}'
+        for w in reversed(wrappers):
+            out = f'{{kind:"{w}",type:{out}}}'
+        return out
+
+    variables = ",".join(
+        f'{{kind:"VariableDefinition",variable:{{kind:"Variable",name:{{kind:"Name",value:"{name}"}}}},type:{t}}}'
+        for name, t in [
+            ("ids", typ("NonNullType", "ListType", "NonNullType")),
+            ("tags", typ("ListType")),
+            ("one", typ("NonNullType")),
+        ]
+    )
+    (op,) = run(
+        f"""const d={{kind:"Document",definitions:[{{kind:"OperationDefinition",operation:"subscription",
+        name:{{kind:"Name",value:"Watch"}},variableDefinitions:[{variables}],selectionSet:{{kind:"SelectionSet",
+        selections:[{{kind:"Field",name:{{kind:"Name",value:"events"}}}}]}}}}]}}"""
+    ).graphql
+    assert op.variables == {"ids": "[ID!]!", "tags": "[ID]", "one": "ID!"}
+    assert op.document == "subscription Watch($ids: [ID!]!, $tags: [ID], $one: ID!) { events }"

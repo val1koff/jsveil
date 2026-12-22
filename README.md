@@ -6,7 +6,7 @@ secrets, ready to import into Burp Suite.
 
 ![jsveil maps OWASP Juice Shop and replays the requests through a proxy](docs/demo.gif)
 
-*A real run against [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/): 98 endpoints in a few seconds,
+*A real run against [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/): 99 endpoints in a few seconds,
 94 of them confirmed against the server's own source. [See the full report](examples/README.md).*
 
 The usual way to do this is a regex over the bundle. That finds `/api/users`, but also `MM/DD/YYYY`,
@@ -24,6 +24,11 @@ l(user.id, "owner");
 ```
 PATCH /api/v2/users/{userId}/role    body: role = "owner", notify = true
 ```
+
+[jsluice](https://github.com/BishopFox/jsluice), which also parses instead of matching text, looks at each call on
+its own and reports `/api/v2EXPR` here. It is faster and a good choice for a quick look at many sites. jsveil
+follows the value through wrappers, classes, modules and dependency injection, and turns the result into
+something Burp can use.
 
 ## Try it in one command
 
@@ -67,7 +72,11 @@ jsveil scan https://app.example.com -o out \
 jsveil scan ./dist -o out --base-url https://app.example.com
 ```
 
-Headers given with `-H` are sent to in-scope hosts only, never to a CDN.
+**Scope.** Requests, and the headers given with `-H`, go to hosts in scope only. A redirect that leaves the scope is
+not followed. By default the scope is the target's whole site: scanning `app.example.com` includes
+`cdn.example.com`, while on shared platforms such as `*.s3.amazonaws.com` or `*.vercel.app` each name counts as its
+own site. If your permission covers one host only, add `--strict-scope`. When you scan files without `--base-url`,
+no host is in scope until you name it with `--scope`.
 
 `-o` writes:
 
@@ -97,7 +106,8 @@ jsveil replay out/report.json -H "Cookie: session=..."
 ```
 
 Only GET, HEAD and OPTIONS requests are sent. `--unsafe-methods` adds POST, PUT, PATCH and DELETE with sample bodies.
-**Those change data on the target.** Third-party hosts are never contacted.
+**Those change data on the target.** Hosts outside the scope of the scan are never contacted.
+`--no-proxy` sends the requests directly.
 
 **Scope:** in **Target → Scope settings**, load `burp-scope.json` from the options menu.
 
@@ -118,7 +128,8 @@ Requests to analytics, payment and other vendor hosts are listed separately, and
 ### Optional: a language model as second opinion
 
 Only candidates with a score between 15 and 85 are sent. The model can move them across the line but cannot
-add endpoints. If it is unreachable or answers nonsense, the heuristic score stands.
+add endpoints. Nor can it hide a direct request such as `fetch(...)` or `axios(...)`, whatever a comment in the
+bundle tells it. If it is unreachable or answers nonsense, the heuristic score stands.
 
 ```bash
 # local, nothing leaves your machine
@@ -129,7 +140,7 @@ jsveil scan https://app.example.com --llm custom --llm-url http://localhost:8000
 
 # Claude
 pipx inject jsveil anthropic
-ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+export ANTHROPIC_API_KEY=...   # or sign in with `ant auth login`: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 jsveil scan https://app.example.com --llm claude --llm-model <model-id>
 ```
 
@@ -167,7 +178,8 @@ flowchart TB
 ```
 
 - **Discovery** follows script tags, preloads, static and dynamic imports, Vite preload lists and webpack's
-  chunk-name function, and uses original sources when a source map is published.
+  chunk-name function, and uses original sources when a source map is published. The bundle is read as well: it has the real
+  values where the source only says `process.env.API_URL`, and the two are merged.
 - **Evaluation** folds constants, templates, `concat`, `URLSearchParams`, `FormData` and object spreads. When
   a URL depends on a function parameter, it is worked out again from each call site, through wrappers,
   classes with inheritance, Angular's dependency injection, ES modules and webpack modules.
@@ -177,18 +189,20 @@ flowchart TB
 
 | Application | Size | Scripts | Endpoints | Filtered | Time |
 |---|---|---|---|---|---|
-| OWASP Juice Shop 20.5.0 (Angular) | 3 MB | 20 | 98 | 91 | 4 s |
-| flowise-ui 3.1.4 (React) | 9.7 MB | 335 | 249 | 334 | 8 s |
-| n8n-editor-ui 3.7.2 (Vue) | 29 MB | 686 | 846 | 397 | 35 s |
+| OWASP Juice Shop 20.5.0 (Angular) | 3 MB | 20 | 99 | 90 | 4 s |
+| flowise-ui 3.1.4 (React) | 9.7 MB | 331 | 248 | 332 | 10 s |
+| n8n-editor-ui 3.7.2 (Vue) | 29 MB | 686 | 840 | 397 | 39 s |
 
-Measured on a 4-core machine; the last two are the published npm packages.
+Measured on a 4-core machine. The last two are the published npm packages, scanned with `--base-url`. n8n has not been
+checked against its server, so its row shows size and speed, not accuracy.
 
-**Juice Shop** is checked against the server's source: 94 of 98 endpoints are registered routes, and the
-[example](examples/README.md) explains the other four and what was missed.
+**Juice Shop** is checked against the server's source: 94 of 99 endpoints are registered routes, and the
+[example](examples/README.md) explains the other five and what was missed.
 **Flowise** is checked for misses only: 225 direct `client.get("/...")`-style calls were pulled out of the bundle
 separately, and all of them are in the map. A plain regex for quoted paths matches 1,434 distinct strings there.
 
-The test suite builds one demo app with esbuild, Vite and webpack and expects the same map from all three.
+The test suite holds one demo app built with esbuild, Vite and webpack, the latter with and without its production
+optimizations, and expects the same map from every build.
 
 ## Limits
 
@@ -209,6 +223,7 @@ For systems you own or have written permission to test. `scan` only downloads pa
 ```bash
 git clone https://github.com/val1koff/jsveil && cd jsveil
 python -m venv .venv && . .venv/bin/activate
+python -m pip install --upgrade pip   # --group needs pip 25.1
 pip install -e . --group dev
 pytest -n auto && ruff check . && mypy
 ```

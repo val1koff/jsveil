@@ -54,7 +54,8 @@ class Request:
     body: Ref | None = None
     query: Ref | None = None
     base: Ref | None = None
-    receiver: Ref | None = None
+    receiver: Ref | None = None  # `client` in client.get(...); its base URL is looked up when it matters
+    base_searched: bool = False
 
 
 class Extractor:
@@ -188,7 +189,15 @@ class Extractor:
             options = rest[1] if len(rest) > 1 else None
         else:
             options = rest[0] if rest else None
-        return Request(f".{name}", ref, args[0], method, options, body, query, self._client_base(obj), obj)
+        return Request(f".{name}", ref, args[0], method, options, body, query, None, obj)
+
+    def _base(self, req: Request) -> Ref | None:
+        """Explicit base URL of a request, or the one its client was created with."""
+        if req.receiver is not None and not req.base_searched:
+            free = set(self.p.free)
+            req.base, req.base_searched = self._client_base(req.receiver), True
+            self.p.free = free
+        return req.base
 
     def _client_base(self, obj: Ref) -> Ref | None:
         """baseURL of ``axios.create({baseURL})`` and friends behind the receiver."""
@@ -313,15 +322,27 @@ class Extractor:
 
         url_ref = bind(req.url)
         assert url_ref is not None
-        touched = set(self.p.touched)
+        touched, self.p.touched = self.p.touched, set()
         values = self.p.strings(url_ref)
         free = list(self.p.free)
-        if req.sink.startswith(".") and req.base is None:
-            # Map.get("a/b"), headers.get("content-type"): only URL-looking arguments count.
-            values = [v for v in values if self._looks_like_url(v) or self._is_dot_relative(v)]
+        if req.sink.startswith("."):
+            # Map.get("a/b"), headers.get("content-type"): only URL-looking arguments count, unless the
+            # receiver is a client with a base URL.
+            likely = [v for v in values if self._looks_like_url(v) or self._is_dot_relative(v)]
+            if len(likely) == len(values) or not any(map(_has_text, values)) or self._base(req) is None:
+                values = likely
             if not values:
-                self.p.touched = touched
+                self.p.touched = touched  # not a request, so its strings stay available as loose ones
                 return [], free
+        touched |= self.p.touched
+        self.p.touched = touched
+
+        def refill() -> None:
+            """A huge request body must not eat the steps needed to find the base URL."""
+            self.p.budget = max(self.p.budget, 500)
+
+        client_base = bind(self._base(req))
+        refill()
         options = bind(req.options)
         props: dict[str, Ref] = {}
         for o in self.p.objects(options)[:2] if options is not None else []:
@@ -331,19 +352,24 @@ class Extractor:
         method, inferred, defaulted = self._method(req, bind, props)
         body = bind(req.body) or next((props[k] for k in BODY_KEYS if k in props), None)
         query = bind(req.query) or next((props[k] for k in QUERY_KEYS if k in props), None)
-        base = bind(req.base) or next((props[k] for k in BASE_KEYS if k in props), None)
+        base = client_base or next((props[k] for k in BASE_KEYS if k in props), None)
+        refill()
         body_params, body_type = self._body(body) if body is not None else ([], None)
         if body_params and (inferred or (defaulted and req.sink in FETCHERS)):
             method, inferred = "POST", True  # fetch() refuses a GET body, so the method was set elsewhere
         if body_type == "json" and method in ("GET", "HEAD") and "data" in props and body_params:
             body_params = [Param(p.name, "query", p.type, p.example) for p in body_params]  # $.ajax GET
             body_type = None
+        elif method in ("GET", "HEAD"):
+            body_params = []  # whatever that object was, it is not sent
         extra = list(body_params)
+        refill()
         if query is not None:
             extra += self._object_params(query, "query")
         if "headers" in props:
             extra += [p for p in self._object_params(props["headers"], "header") if _is_custom_header(p.name)]
 
+        refill()
         out: list[Endpoint] = []
         where = site if site is not None else req.node
         for value in values:
@@ -578,6 +604,10 @@ def _encloses(func: Func, scope: Scope | None) -> bool:
     return False
 
 
+def _has_text(value: Value) -> bool:
+    return any(isinstance(part, str) and part.strip("/?&=#:. ") for part in value)
+
+
 def _is_custom_header(name: str) -> bool:
     return name.lower() not in {"accept", "content-type", "user-agent", "accept-language", "cache-control"}
 
@@ -619,11 +649,13 @@ def _drop_unresolved_twins(endpoints: list[Endpoint]) -> list[Endpoint]:
         shape = path_shape(e.path)
         twin = None
         if e.base_expr is not None and e.origin is None:
+            # The original source reads `${process.env.API_URL}/users`; its bundle has the value inlined.
+            original = all(loc.file.startswith("source://") for loc in e.locations)
             twin = next(
                 (
                     r
                     for r in resolved.get(e.method, [])
-                    if path_shape(r.path).endswith(shape) and not set(r.locations).isdisjoint(e.locations)
+                    if path_shape(r.path).endswith(shape) and (original or not set(r.locations).isdisjoint(e.locations))
                 ),
                 None,
             )

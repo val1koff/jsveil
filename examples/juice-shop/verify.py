@@ -17,7 +17,11 @@ def shape(path: str) -> str:
 server = Path(sys.argv[1]).read_text()
 report = json.loads(Path(__file__).with_name("report.json").read_text())
 
-routes = {(m.upper(), shape(p)) for m, p in re.findall(r"app\.(get|post|put|patch|delete)\(\[?'([^']+)'", server)}
+routes = {
+    (method.upper(), shape(path))
+    for method, paths in re.findall(r"app\.(get|post|put|patch|delete)\((\[[^\]]*\]|'[^']+')", server)
+    for path in re.findall(r"'([^']+)'", paths)  # app.get(['/a', '/b'], ...) registers both
+}
 for model in re.findall(r"\{ name: '(\w+)', exclude", server):  # REST resources generated from database models
     base = f"/api/{model}s".lower()
     routes |= {("GET", base), ("POST", base)} | {(m, base + "/{}") for m in ("GET", "PUT", "DELETE")}

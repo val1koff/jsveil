@@ -1,11 +1,17 @@
 # API map of http://localhost:3000
 
-20 scripts, 98 endpoints, 0 potential secret(s), 91 strings filtered as noise.
+20 scripts, 99 endpoints, 1 potential secret(s), 90 strings filtered as noise.
 
 ## Warnings
 
 - Scripts on other hosts were skipped (add with --scope): js.maxmind.com
 - Other hosts, left out of the Burp export (add with --scope): api.ipinfodb.com, arb1.arbitrum.io, binaries.soliditylang.org, eth-goerli.gateway.pokt.network and 4 more, see the report
+
+## Potential secrets
+
+| Severity | Kind | Value | Note | Source |
+|---|---|---|---|---|
+| low | Hard-coded credential | `testingPassword = IamUse…ing (17 chars)` | matched by name only | `http://localhost:3000/main.js:6482:4848` |
 
 ## Endpoints
 
@@ -13,7 +19,7 @@
 
 | Method | URL | Parameters | Score | Tags | Source |
 |---|---|---|---|---|---|
-| GET | `{baseUrl}/api` | `query: module, apikey; body: argument, value` | 100 |  | `http://localhost:3000/chunk-efcD3uPo.js:2:118565` |
+| GET | `{baseUrl}/api` | `query: module, apikey` | 100 |  | `http://localhost:3000/chunk-efcD3uPo.js:2:118565` |
 | GET | `/api/Addresss` |  | 100 |  | `http://localhost:3000/main.js:3186:7344` |
 | POST | `/api/Addresss/` | `body: country, fullName, mobileNum, zipCode, streetAddress, city, state` | 100 |  | `http://localhost:3000/main.js:3186:7513` |
 | DELETE | `/api/Addresss/{addresssId}` |  | 100 |  | `http://localhost:3000/main.js:3186:7688` |
@@ -111,6 +117,7 @@
 | GET | `/snippets/fixes/{challengeKey}` |  | 70 |  | `http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:4720` |
 | POST | `/snippets/verdict` | `body: key, selectedLines` | 80 |  | `http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:5110` |
 | GET | `/snippets/{challengeKey}` |  | 60 |  | `http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:4431` |
+| GET? | `/socket.io` |  | 50 | websocket | `http://localhost:3000/main.js:3506:38066` |
 
 ## Requests to other hosts
 

@@ -33,4 +33,4 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker compose run --rm demo | tee scan.txt
-      - run: grep -q "98 endpoints" scan.txt
+      - run: grep -q "99 endpoints" scan.txt

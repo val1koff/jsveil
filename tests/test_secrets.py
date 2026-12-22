@@ -76,3 +76,28 @@ def test_redact_before_leaving_the_machine() -> None:
 def test_position_is_exact_with_non_ascii_text() -> None:
     (secret,) = run(f"/* привет */\nconst ключ={AWS!r}").secrets
     assert secret.location.line == 2
+
+
+def test_password_made_of_words() -> None:
+    """The real one from OWASP Juice Shop: no digit, no symbol, only the name gives it away."""
+    (secret,) = run("class L{testingPassword=`IamUsedForTesting`}").secrets
+    assert (secret.key, secret.severity) == ("testingPassword", "low")
+    assert len(run('const c={adminPassword:"SuperSecretAdminKey!"}').secrets) == 1
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        'const t={password:"Contraseña",e:{FORGOT_PASSWORD:"ForgotMyPasswordView"}}',
+        'const t={externalSecret:"external-secrets",passwordHint:"MustContainDigit"}',
+    ],
+)
+def test_labels_are_not_passwords(code: str) -> None:
+    assert run(code).secrets == []
+
+
+def test_rpc_provider_keys() -> None:
+    own = "https://mainnet.infura.io/v3/" + "3f9a1c07" * 4
+    shared = "https://rpc.ankr.com/eth/" + "9f7d929b018cdffb" + "338517efa06f5835" * 3  # ships with ethers.js
+    (secret,) = run(f"const a={own!r},b={shared!r}").secrets
+    assert (secret.rule, secret.value) == ("RPC provider key", own)

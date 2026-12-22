@@ -129,18 +129,30 @@ def connect(provider: str, model: str, url: str | None = None) -> Ask:
 
 
 def parse(answer: str) -> dict[int, tuple[str, str]]:
-    """Accept only well-formed verdicts. Small local models like to wrap JSON in prose."""
-    start, end = answer.find("{"), answer.rfind("}")
-    try:
-        data = json.loads(answer[start : end + 1])
-        items = data["verdicts"]
-    except (ValueError, KeyError, TypeError) as exc:
-        raise LLMError("the model did not return the expected JSON") from exc
+    """Accept only well-formed verdicts. Small local models like to wrap JSON in prose or think aloud."""
+    decoder, items, position = json.JSONDecoder(), None, answer.find("{")
+    while position != -1:
+        try:
+            data, end = decoder.raw_decode(answer, position)
+        except ValueError:
+            end = position + 1
+        else:
+            if isinstance(data.get("verdicts"), list):
+                items = data["verdicts"]  # the last one wins: earlier ones are drafts
+        position = answer.find("{", end)
+    if items is None:
+        raise LLMError("the model did not return the expected JSON")
     out = {}
-    for item in items if isinstance(items, list) else []:
+    for item in items:
         if isinstance(item, dict) and item.get("verdict") in ("api", "noise") and isinstance(item.get("id"), int):
             out[item["id"]] = (item["verdict"], str(item.get("reason", ""))[:120])
     return out
+
+
+def _is_certain(e: Endpoint) -> bool:
+    """The parser saw fetch() or XMLHttpRequest send it. Snippets come from the target and may try to talk
+    the model into hiding something, so its opinion counts only where the parser is unsure as well."""
+    return not e.method_inferred and any(s != "string" and not s.endswith("()") for s in e.sinks)
 
 
 @dataclass
@@ -156,7 +168,7 @@ class Triage:
         if len(band) > self.limit:
             warnings.append(f"LLM triage covered the {self.limit} most uncertain of {len(band)} candidates.")
             band = band[: self.limit]
-        failed = 0
+        failed = hidden = 0
         for start in range(0, len(band), BATCH):
             batch = band[start : start + BATCH]
             try:
@@ -170,8 +182,14 @@ class Triage:
                 if i not in verdicts:
                     continue
                 verdict, reason = verdicts[i]
+                if verdict == "noise" and _is_certain(e):
+                    e.reasons.append("LLM: noise, overruled because the code sends this request")
+                    continue
+                hidden += verdict == "noise" and e.score >= threshold
                 e.score = max(e.score, threshold) if verdict == "api" else min(e.score, threshold - 1)
                 e.reasons.append(f"LLM: {verdict}" + (f" ({reason})" if reason else ""))
+        if hidden:
+            warnings.append(f"The LLM moved {hidden} candidate(s) out of the map; see the filtered list.")
         if failed:
             warnings.append(f"LLM triage failed for {failed} candidate(s); they keep their heuristic score.")
         return warnings

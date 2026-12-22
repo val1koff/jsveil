@@ -7,16 +7,17 @@ from typing import Any
 from urllib.parse import quote, urlsplit
 
 from jsveil.models import Endpoint, Param, Report
+from jsveil.noise import specific
 
 PLACEHOLDER_ORIGIN = "https://target.invalid"  # RFC 2606: guaranteed to resolve nowhere
 
 
 def origin_of(e: Endpoint, report: Report) -> str | None:
-    """Where to send a request. None when the host itself is only known at runtime."""
+    """Where to send a request. None when the host is only known at runtime."""
     if e.origin:
         return re.sub(r"^ws", "http", e.origin)
-    if e.base_expr and "://{" in e.base_expr:
-        return None
+    if e.base_expr and ("://{" in e.base_expr or e.vendor or not specific(e)):
+        return None  # `${baseUrl}/api` in a library belongs to anyone but the target
     return report.base_url or PLACEHOLDER_ORIGIN
 
 

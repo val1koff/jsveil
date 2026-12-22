@@ -16,10 +16,11 @@ await vite({
   root, base: "/", logLevel: "warn",
   build: { outDir: resolve(root, "dist-vite"), emptyOutDir: true, rollupOptions: { input: entry }, modulePreload: true },
 });
-await new Promise((ok, fail) =>
+// Twice: webpack's production defaults merge modules, "dist-webpack" keeps each one and its require() calls.
+const separate = { concatenateModules: false, usedExports: false };
+for (const [folder, optimization] of [["dist-webpack", separate], ["dist-webpack-default", {}]]) await new Promise((ok, fail) =>
   webpack({
-    mode: "production", entry, context: root, target: ["web", "es5"],
-    output: { path: resolve(root, "dist-webpack"), filename: "static/js/main.[contenthash:8].js", chunkFilename: "static/js/[name].[contenthash:8].chunk.js", publicPath: "/" },
-    optimization: { concatenateModules: false, usedExports: false },
+    mode: "production", entry, context: root, target: ["web", "es5"], optimization,
+    output: { path: resolve(root, folder), filename: "static/js/main.[contenthash:8].js", chunkFilename: "static/js/[name].[contenthash:8].chunk.js", publicPath: "/" },
   }, (err, stats) => (err || stats.hasErrors() ? fail(err ?? stats.toString()) : ok())),
 );

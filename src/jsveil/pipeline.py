@@ -20,12 +20,13 @@ Triage = Callable[[list[Endpoint], int], list[str]]
 class Options:
     base_url: str | None = None
     scope: list[str] = field(default_factory=list)
+    strict_scope: bool = False
     threshold: int = noise.DEFAULT_THRESHOLD
     triage: Triage | None = None
 
 
 def analyze(target: str, files: list[SourceFile], options: Options) -> Report:
-    report = Report(target=target, base_url=options.base_url, files=[f.name for f in files])
+    report = Report(target, options.base_url, options.scope, options.strict_scope, files=[f.name for f in files])
     # Millions of small, long-lived objects: the cyclic GC only slows this down.
     was_enabled = gc.isenabled()
     gc.disable()
@@ -47,7 +48,7 @@ def analyze(target: str, files: list[SourceFile], options: Options) -> Report:
 
 
 def _classify(report: Report, endpoints: list[Endpoint], options: Options) -> None:
-    scope = HostScope(options.base_url, options.scope)
+    scope = HostScope(options.base_url, options.scope, options.strict_scope)
     routes = set(report.routes)
     for e in endpoints:
         host = hostname(e.origin)
@@ -76,7 +77,7 @@ def _classify(report: Report, endpoints: list[Endpoint], options: Options) -> No
     report.filtered.sort(key=lambda e: -e.score)
     hosts = sorted({hostname(e.origin) for e in report.third_party} - {""})
     unknown = [h for h in hosts if not noise.is_third_party(h)]
-    if unknown and scope.base_host:
+    if unknown:
         report.warnings.append(
             "Other hosts, left out of the Burp export (add with --scope): "
             + ", ".join(unknown[:4])

@@ -31,6 +31,11 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("-o", "--output", type=Path, metavar="DIR", help="write OpenAPI, Burp scope, Markdown and JSON here")
     s.add_argument("--base-url", help="origin to assume for relative URLs (default: the target's own)")
     s.add_argument("--scope", action="append", default=[], metavar="HOST", help="extra in-scope host, repeatable")
+    s.add_argument(
+        "--strict-scope",
+        action="store_true",
+        help="only the exact target host and --scope hosts, not the target's other subdomains",
+    )
 
     f = s.add_argument_group("fetching")
     f.add_argument(
@@ -69,7 +74,15 @@ def _parser() -> argparse.ArgumentParser:
     r = sub.add_parser("replay", help="send recovered requests through Burp to fill its site map")
     r.add_argument("report", type=Path, help="report.json written by scan -o")
     r.add_argument("--proxy", default="http://127.0.0.1:8080", help="Burp listener (default %(default)s)")
-    r.add_argument("-H", "--header", action="append", default=[], metavar="'K: V'")
+    r.add_argument("--no-proxy", dest="proxy", action="store_const", const=None, help="send directly, without Burp")
+    r.add_argument(
+        "-H",
+        "--header",
+        action="append",
+        default=[],
+        metavar="'K: V'",
+        help="extra header, sent to in-scope hosts only",
+    )
     r.add_argument("--delay", type=float, default=0.1, metavar="SEC", help="pause between requests")
     r.add_argument(
         "--unsafe-methods", action="store_true", help="also send POST, PUT, PATCH and DELETE with sample data"
@@ -104,6 +117,7 @@ def _collect(args: argparse.Namespace, console: Console) -> Collected:
         raise FetchError(f"{args.target} is neither an existing path nor an http(s) URL")
     options = FetchOptions(
         scope=args.scope,
+        strict_scope=args.strict_scope,
         headers=_headers(args.header),
         proxy=args.proxy,
         insecure=args.insecure,
@@ -134,7 +148,7 @@ def scan(args: argparse.Namespace) -> int:
         return 2
     base_url = _origin(args.base_url) if args.base_url else collected.base_url
     with console.status(f"Analysing {len(collected.files)} scripts…"):
-        options = Options(base_url=base_url, scope=args.scope, threshold=args.min_score, triage=triage)
+        options = Options(base_url, args.scope, args.strict_scope, args.min_score, triage)
         report = analyze(args.target, collected.files, options)
     report.warnings[:0] = collected.warnings
     if base_url is None and args.output:
@@ -169,7 +183,8 @@ def run_replay(args: argparse.Namespace) -> int:
         )
 
     answered = replay.run(requests, args.proxy, _headers(args.header), args.delay, show)
-    console.print(f"{answered} of {len(requests)} requests answered via {args.proxy}, {skipped} endpoints not sent")
+    via = f"via {args.proxy}" if args.proxy else "directly"
+    console.print(f"{answered} of {len(requests)} requests answered {via}, {skipped} endpoints not sent")
     return 0 if answered or not requests else 1
 
 
