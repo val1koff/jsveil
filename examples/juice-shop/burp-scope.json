@@ -1,0 +1,17 @@
+{
+  "target": {
+    "scope": {
+      "advanced_mode": true,
+      "include": [
+        {
+          "enabled": true,
+          "protocol": "http",
+          "host": "^localhost$",
+          "port": "^3000$",
+          "file": "^/.*"
+        }
+      ],
+      "exclude": []
+    }
+  }
+}

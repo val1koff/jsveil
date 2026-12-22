@@ -1,0 +1,4555 @@
+{
+  "schema": 1,
+  "target": "http://localhost:3000",
+  "base_url": "http://localhost:3000",
+  "files": [
+    "http://localhost:3000#inline-1",
+    "http://localhost:3000#inline-2",
+    "http://localhost:3000/rolldown-runtime-BoHGiXSq.js",
+    "http://localhost:3000/chunk-DBPdFzgj.js",
+    "http://localhost:3000/chunk-ChpS9ZCw.js",
+    "http://localhost:3000/chunk-DUxhVIAN.js",
+    "http://localhost:3000/polyfills.js",
+    "http://localhost:3000/scripts.js",
+    "http://localhost:3000/main.js",
+    "http://localhost:3000/hacking-instructor-DbmTMcjp.js",
+    "http://localhost:3000/confetti-CBIxuiwe.js",
+    "http://localhost:3000/faucet.module-CoXa6ab1.js",
+    "http://localhost:3000/wallet-web3.module-DwWXfKLX.js",
+    "http://localhost:3000/web3-sandbox.module-DhjOzxRO.js",
+    "http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js",
+    "http://localhost:3000/recycle.component-JGiJ1XBA.js",
+    "http://localhost:3000/about.component-IIqZi-j4.js",
+    "http://localhost:3000/chunk-LgKEbQmx.js",
+    "http://localhost:3000/chunk-efcD3uPo.js",
+    "http://localhost:3000/chunk-DLd71CGW.js"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": "baseUrl",
+      "path": "/api",
+      "params": [
+        {
+          "name": "argument",
+          "in": "body",
+          "type": "string",
+          "example": "value"
+        },
+        {
+          "name": "value",
+          "in": "body",
+          "type": "array"
+        },
+        {
+          "name": "module",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "apikey",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "fetch",
+        "request config"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:2:118565",
+        "http://localhost:3000/chunk-efcD3uPo.js:2:118637",
+        "http://localhost:3000/chunk-efcD3uPo.js:2:118705",
+        "http://localhost:3000/chunk-efcD3uPo.js:2:118812",
+        "http://localhost:3000/chunk-efcD3uPo.js:2:118921"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Addresss",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3186:7344"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Addresss/",
+      "params": [
+        {
+          "name": "country",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "fullName",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "mobileNum",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "zipCode",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "streetAddress",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "city",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "state",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3186:7513"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Addresss/{addresssId}",
+      "params": [
+        {
+          "name": "addresssId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3186:7688"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Addresss/{addresssId}",
+      "params": [
+        {
+          "name": "addresssId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3186:7425"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Addresss/{addresssId}",
+      "params": [
+        {
+          "name": "addresssId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "fullName",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "mobileNum",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "zipCode",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "streetAddress",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "city",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        },
+        {
+          "name": "state",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3186:7599"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/BasketItems/",
+      "params": [
+        {
+          "name": "ProductId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "BasketId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "quantity",
+          "in": "body",
+          "type": "integer",
+          "example": 1
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:1179"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/BasketItems/{basketItemId}",
+      "params": [
+        {
+          "name": "basketItemId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:1088"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/BasketItems/{basketItemId}",
+      "params": [
+        {
+          "name": "basketItemId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:910"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/BasketItems/{basketItemId}",
+      "params": [
+        {
+          "name": "basketItemId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "quantity",
+          "in": "body",
+          "type": "integer",
+          "example": 1
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:999"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Cards",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:903"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Cards/",
+      "params": [
+        {
+          "name": "fullName",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "cardNum",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "expMonth",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "expYear",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:1072"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Cards/{cardId}",
+      "params": [
+        {
+          "name": "cardId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:1156"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Cards/{cardId}",
+      "params": [
+        {
+          "name": "cardId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:984"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Challenges/",
+      "params": [
+        {
+          "name": "key",
+          "in": "query",
+          "type": "string",
+          "example": "nftMintChallenge"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string",
+          "example": "Score Board"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "example": "name"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "fetch",
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:14197",
+        "http://localhost:3000/main.js:510:6717",
+        "http://localhost:3000/hacking-instructor-DbmTMcjp.js:1:1916"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Complaints/",
+      "params": [
+        {
+          "name": "UserId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6502:152"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Deliverys",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:524"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Deliverys/{deliveryId}",
+      "params": [
+        {
+          "name": "deliveryId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:605"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Feedbacks/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:12455"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Feedbacks/",
+      "params": [
+        {
+          "name": "UserId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "captchaId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "captcha",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "comment",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "rating",
+          "in": "body",
+          "type": "integer",
+          "example": 0
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:12548"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Feedbacks/{feedbackId}",
+      "params": [
+        {
+          "name": "feedbackId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:12632"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Hints/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6598:146"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Hints/{hintId}",
+      "params": [
+        {
+          "name": "hintId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "unlocked",
+          "in": "body",
+          "type": "boolean",
+          "example": true
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6598:229"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Products/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6437:267"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Products/{productId}",
+      "params": [
+        {
+          "name": "d",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "productId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6437:359"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Products/{productId}",
+      "params": [
+        {
+          "name": "productId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "price",
+          "in": "body",
+          "type": "integer",
+          "example": 0
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6437:499"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Quantitys/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6437:1647"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Quantitys/{quantityId}",
+      "params": [
+        {
+          "name": "quantityId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "quantity",
+          "in": "body",
+          "type": "integer",
+          "example": 0
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6437:1730"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Recycles/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3190:144"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Recycles/",
+      "params": [
+        {
+          "name": "UserId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "AddressId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "quantity",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "isPickUp",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3190:237"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/SecurityAnswers/",
+      "params": [
+        {
+          "name": "UserId",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "answer",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "SecurityQuestionId",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6453:155"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/SecurityQuestions/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6453:464"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Users/",
+      "params": [
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "passwordRepeat",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "securityQuestion",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "securityAnswer",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "users"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:18925"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/api/Users/{dialogDataId}",
+      "params": [
+        {
+          "name": "dialogDataId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "users"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:18837"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/assets/i18n/{i18nId}.json",
+      "params": [
+        {
+          "name": "enforceLoading",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "i18nId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+20 server-side extension",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6429:1950"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": null,
+      "base_expression": null,
+      "path": "/file-upload",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 50,
+      "reasons": [
+        "+20 bare string",
+        "+30 value of a url option",
+        "+10 sensitive keyword",
+        "-10 single segment"
+      ],
+      "tags": [
+        "upload"
+      ],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6502:1145"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/redirect",
+      "params": [
+        {
+          "name": "to",
+          "in": "query",
+          "type": "string",
+          "example": "https://blockchain.info/address/1AbKfgvw9psQ41NbLi8kufDQTezwG8DRZm"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 70,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+10 has query or body parameters"
+      ],
+      "tags": [
+        "url-parameter"
+      ],
+      "sinks": [
+        "request config"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6554:10027",
+        "http://localhost:3000/main.js:6554:10286",
+        "http://localhost:3000/main.js:6554:10542"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/2fa/disable",
+      "params": [
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6506:512"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/2fa/setup",
+      "params": [
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "setupToken",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "initialToken",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6506:368"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/2fa/status",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6506:265"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/2fa/verify",
+      "params": [
+        {
+          "name": "tmpToken",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "totpToken",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6506:88"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/admin/application-configuration",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "admin"
+      ],
+      "sinks": [
+        "fetch",
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3295:1523",
+        "http://localhost:3000/hacking-instructor-DbmTMcjp.js:1:2267",
+        "http://localhost:3000/hacking-instructor-DbmTMcjp.js:1:3323"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/admin/application-version",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "admin"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:162"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/basket/{basketId}",
+      "params": [
+        {
+          "name": "basketId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:805"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/basket/{basketId}/checkout",
+      "params": [
+        {
+          "name": "basketId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "couponData",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "orderDetails",
+          "in": "body",
+          "type": "object",
+          "children": [
+            {
+              "name": "paymentId",
+              "in": "body",
+              "type": "string"
+            },
+            {
+              "name": "addressId",
+              "in": "body",
+              "type": "string"
+            },
+            {
+              "name": "deliveryMethodId",
+              "in": "body",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:1272"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/basket/{basketId}/coupon/{couponControl}",
+      "params": [
+        {
+          "name": "basketId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "couponControl",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:1440"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/captcha/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6449:155"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/chat",
+      "params": [
+        {
+          "name": "messages",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6655:942"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/continue-code",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:510:6971"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/continue-code-findIt",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:510:7098"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/continue-code-findIt/apply/{applyId}",
+      "params": [
+        {
+          "name": "applyId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:510:7497"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/continue-code-fixIt",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:510:7231"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/continue-code-fixIt/apply/{applyId}",
+      "params": [
+        {
+          "name": "applyId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:510:7638"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/continue-code/apply/{applyId}",
+      "params": [
+        {
+          "name": "applyId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:510:7362"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/country-mapping",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3506:123"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/deluxe-membership",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:19896"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/deluxe-membership",
+      "params": [
+        {
+          "name": "paymentMode",
+          "in": "body",
+          "type": "string",
+          "example": "card"
+        },
+        {
+          "name": "paymentId",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:20019"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/image-captcha/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6522:116"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/languages",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:3518:451"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/memories",
+      "params": [
+        {
+          "name": "image",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "caption",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "multipart",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [
+        "file-upload"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6586:668"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/memories/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6586:747"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/order-history",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6562:152"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/order-history/orders",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6562:231"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/order-history/{orderHistoryId}/delivery-status",
+      "params": [
+        {
+          "name": "orderHistoryId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "deliveryStatus",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6562:337"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/passkey/credentials",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "credentials"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6482:3306"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/passkey/credentials/{credentialId}",
+      "params": [
+        {
+          "name": "credentialId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 templated path parameter",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "credentials"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6482:3396"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/passkey/login-options",
+      "params": [
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6482:2904"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/passkey/login-verify",
+      "params": [
+        {
+          "name": "assertion",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "authToken",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6482:2989"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/passkey/register-options",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6482:3115"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/passkey/register-verify",
+      "params": [
+        {
+          "name": "attestation",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "regToken",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6482:3189"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/products/reviews",
+      "params": [
+        {
+          "name": "id",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6465:349"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/products/reviews",
+      "params": [
+        {
+          "name": "id",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6465:442"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/products/search",
+      "params": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6437:150"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/products/{productDataId}/reviews",
+      "params": [
+        {
+          "name": "productDataId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6465:150"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/products/{productDataId}/reviews",
+      "params": [
+        {
+          "name": "productDataId",
+          "in": "path",
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "author",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6465:250"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/repeat-notification",
+      "params": [
+        {
+          "name": "challenge",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:510:6824"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/saveLoginIp",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:19790"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/tags",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6617:118"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/track-order/{queryParamsId}",
+      "params": [
+        {
+          "name": "queryParamsId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6445:176"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/authentication-details/",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:18706"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/change-password",
+      "params": [
+        {
+          "name": "current",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "new",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "repeat",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:19219"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/data-export",
+      "params": [
+        {
+          "name": "answer",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "format",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6522:512"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/erasure-request",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6522:421"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/login",
+      "params": [
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "oauth",
+          "in": "body",
+          "type": "boolean",
+          "example": true
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:19036"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/reset-password",
+      "params": [
+        {
+          "name": "email",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "answer",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "new",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "repeat",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:19400"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/security-question",
+      "params": [
+        {
+          "name": "email",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6453:559"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/user/whoami",
+      "params": [
+        {
+          "name": "fields",
+          "in": "query",
+          "type": "string",
+          "example": "email"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters",
+        "+10 sensitive keyword"
+      ],
+      "tags": [
+        "user"
+      ],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:19565"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/wallet/balance",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:153"
+      ]
+    },
+    {
+      "method": "PUT",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/wallet/balance",
+      "params": [
+        {
+          "name": "balance",
+          "in": "body",
+          "type": "integer",
+          "example": 0
+        },
+        {
+          "name": "paymentId",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6550:230"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/web3/nftMintListen",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:14098"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/web3/nftUnlocked",
+      "params": [],
+      "body_type": null,
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:14002"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/web3/submitKey",
+      "params": [
+        {
+          "name": "privateKey",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:14367"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/web3/walletExploitAddress",
+      "params": [
+        {
+          "name": "walletAddress",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:14642"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/rest/web3/walletNFTVerify",
+      "params": [
+        {
+          "name": "walletAddress",
+          "in": "body",
+          "type": "string",
+          "example": ""
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:1:14501"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/snippets/fixes",
+      "params": [
+        {
+          "name": "key",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "selectedFix",
+          "in": "body",
+          "type": "string"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 80,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:4802"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/snippets/fixes/{challengeKey}",
+      "params": [
+        {
+          "name": "challengeKey",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 70,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:4720"
+      ]
+    },
+    {
+      "method": "POST",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/snippets/verdict",
+      "params": [
+        {
+          "name": "key",
+          "in": "body",
+          "type": "string"
+        },
+        {
+          "name": "selectedLines",
+          "in": "body",
+          "type": "array"
+        }
+      ],
+      "body_type": "json",
+      "third_party": false,
+      "score": 80,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+10 writes data",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:5110"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": null,
+      "base_expression": null,
+      "path": "/snippets/{challengeKey}",
+      "params": [
+        {
+          "name": "challengeKey",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": false,
+      "score": 60,
+      "reasons": [
+        "+60 passed to an HTTP client"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/coding-challenge-page.component-BOWkjkOR.js:3:4431"
+      ]
+    }
+  ],
+  "third_party": [
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://accounts.google.com",
+      "base_expression": null,
+      "path": "/o/oauth2/v2/auth",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 60,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:6482:4250"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://api.ipinfodb.com",
+      "base_expression": null,
+      "path": "/v3/ip-country/",
+      "params": [
+        {
+          "name": "key",
+          "in": "query",
+          "type": "string",
+          "example": "{api_key}"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "type": "string",
+          "example": "json"
+        },
+        {
+          "name": "callback",
+          "in": "query",
+          "type": "string",
+          "example": "{callback}"
+        }
+      ],
+      "body_type": null,
+      "third_party": true,
+      "score": 70,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "+10 has query or body parameters"
+      ],
+      "tags": [
+        "url-parameter"
+      ],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/scripts.js:1:15237"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://arb1.arbitrum.io",
+      "base_expression": null,
+      "path": "/rpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 50,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-10 single segment"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:4:93064"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": "https://binaries.soliditylang.org",
+      "base_expression": null,
+      "path": "/bin/list.json",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 80,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+20 server-side extension"
+      ],
+      "tags": [],
+      "sinks": [
+        "fetch"
+      ],
+      "locations": [
+        "http://localhost:3000/web3-sandbox.module-DhjOzxRO.js:1:5535"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": "https://eth-goerli.gateway.pokt.network",
+      "base_expression": null,
+      "path": "/v1/lb/{applicationId}",
+      "params": [
+        {
+          "name": "applicationId",
+          "in": "path",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": true,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 templated path parameter"
+      ],
+      "tags": [],
+      "sinks": [
+        "request config"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:2:130802"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://ethereum-sepolia.blockpi.network",
+      "base_expression": null,
+      "path": "/v1/rpc/public",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 60,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/faucet.module-CoXa6ab1.js:1:3979",
+        "http://localhost:3000/wallet-web3.module-DwWXfKLX.js:1:3544",
+        "http://localhost:3000/web3-sandbox.module-DhjOzxRO.js:8:3720"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://ethereum.api.nodesmith.io",
+      "base_expression": null,
+      "path": "/v1/goerli/jsonrpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 60,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:2:129508"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://ethereum.api.nodesmith.io",
+      "base_expression": null,
+      "path": "/v1/kovan/jsonrpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 60,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:2:129582"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://ethereum.api.nodesmith.io",
+      "base_expression": null,
+      "path": "/v1/mainnet/jsonrpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 60,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:2:129278"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://ethereum.api.nodesmith.io",
+      "base_expression": null,
+      "path": "/v1/rinkeby/jsonrpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 60,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:2:129432"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://ethereum.api.nodesmith.io",
+      "base_expression": null,
+      "path": "/v1/ropsten/jsonrpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 60,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:2:129355"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://goerli-rollup.arbitrum.io",
+      "base_expression": null,
+      "path": "/rpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 50,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-10 single segment"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:4:93160"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": true,
+      "origin": "https://rinkeby.arbitrum.io",
+      "base_expression": null,
+      "path": "/rpc",
+      "params": [],
+      "body_type": null,
+      "third_party": true,
+      "score": 50,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-10 single segment"
+      ],
+      "tags": [],
+      "sinks": [
+        "string"
+      ],
+      "locations": [
+        "http://localhost:3000/chunk-efcD3uPo.js:4:93111"
+      ]
+    },
+    {
+      "method": "GET",
+      "method_inferred": false,
+      "origin": "https://www.googleapis.com",
+      "base_expression": null,
+      "path": "/oauth2/v1/userinfo",
+      "params": [
+        {
+          "name": "alt",
+          "in": "query",
+          "type": "string",
+          "example": "json"
+        },
+        {
+          "name": "access_token",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "body_type": null,
+      "third_party": true,
+      "score": 100,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "+40 API-style path",
+        "+10 has query or body parameters"
+      ],
+      "tags": [],
+      "sinks": [
+        "request()"
+      ],
+      "locations": [
+        "http://localhost:3000/main.js:2767:19677"
+      ]
+    }
+  ],
+  "graphql": [],
+  "client_routes": [
+    "/2fa/enter",
+    "/403",
+    "/about",
+    "/accounting",
+    "/address/create",
+    "/address/edit/:addressId",
+    "/address/saved",
+    "/address/select",
+    "/administration",
+    "/basket",
+    "/bee-haven",
+    "/change-password",
+    "/chatbot",
+    "/chatbot/conversation",
+    "/coding-challenge",
+    "/coding-challenge/:challengeKey",
+    "/complain",
+    "/contact",
+    "/conversation/:id",
+    "/data-export",
+    "/delivery-method",
+    "/deluxe-membership",
+    "/forgot-password",
+    "/hacking-instructor",
+    "/juicy-nft",
+    "/last-login-ip",
+    "/login",
+    "/order-completion",
+    "/order-completion/:id",
+    "/order-history",
+    "/order-summary",
+    "/passkeys",
+    "/payment",
+    "/payment/:entity",
+    "/photo-wall",
+    "/privacy-policy",
+    "/privacy-security",
+    "/recycle",
+    "/register",
+    "/saved-payment-methods",
+    "/score-board",
+    "/search",
+    "/track-result",
+    "/track-result/new",
+    "/two-factor-authentication",
+    "/wallet",
+    "/wallet-web3",
+    "/web3-sandbox"
+  ],
+  "secrets": [],
+  "filtered": [
+    {
+      "method": "GET",
+      "url": "https://twitter.com/intent/tweet",
+      "score": 30,
+      "reasons": [
+        "+20 bare string",
+        "+10 has query or body parameters"
+      ],
+      "location": "http://localhost:3000/main.js:6566:6985"
+    },
+    {
+      "method": "GET",
+      "url": "https://bsky.app/intent/compose",
+      "score": 30,
+      "reasons": [
+        "+20 bare string",
+        "+10 has query or body parameters"
+      ],
+      "location": "http://localhost:3000/main.js:6586:1275"
+    },
+    {
+      "method": "GET",
+      "url": "/ws/v3/",
+      "score": 30,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-30 used as text or in a comparison"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:126305"
+    },
+    {
+      "method": "GET",
+      "url": "/address/edit/",
+      "score": 20,
+      "reasons": [
+        "+20 bare string"
+      ],
+      "location": "http://localhost:3000/main.js:2767:16375"
+    },
+    {
+      "method": "GET",
+      "url": "/address/create",
+      "score": 20,
+      "reasons": [
+        "+20 bare string",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3186:10363"
+    },
+    {
+      "method": "GET",
+      "url": "/address/saved",
+      "score": 20,
+      "reasons": [
+        "+20 bare string",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:10144"
+    },
+    {
+      "method": "GET",
+      "url": "/saved-payment-methods",
+      "score": 20,
+      "reasons": [
+        "+20 bare string",
+        "+10 sensitive keyword",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:10235"
+    },
+    {
+      "method": "GET",
+      "url": "/forgot-password",
+      "score": 20,
+      "reasons": [
+        "+20 bare string",
+        "+10 sensitive keyword",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:6482:8326"
+    },
+    {
+      "method": "GET",
+      "url": "https://opensea.io/collection/juice-shop",
+      "score": 20,
+      "reasons": [
+        "+20 bare string"
+      ],
+      "location": "http://localhost:3000/main.js:6554:13071"
+    },
+    {
+      "method": "GET",
+      "url": "/track-result/new",
+      "score": 20,
+      "reasons": [
+        "+20 bare string",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:6566:4770"
+    },
+    {
+      "method": "GET",
+      "url": "/assets/i18n/",
+      "score": 20,
+      "reasons": [
+        "+20 bare string"
+      ],
+      "location": "http://localhost:3000/main.js:6660:4318"
+    },
+    {
+      "method": "GET",
+      "url": "https://rpc.ankr.com/eth/9f7d929b018cdffb338517efa06f58359e86ff1ffd350bc889738523659e7972",
+      "score": 20,
+      "reasons": [
+        "+20 bare string"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:115265"
+    },
+    {
+      "method": "GET",
+      "url": "https://rpc.ankr.com/eth_ropsten/9f7d929b018cdffb338517efa06f58359e86ff1ffd350bc889738523659e7972",
+      "score": 20,
+      "reasons": [
+        "+20 bare string"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:115265"
+    },
+    {
+      "method": "GET",
+      "url": "https://rpc.ankr.com/eth_rinkeby/9f7d929b018cdffb338517efa06f58359e86ff1ffd350bc889738523659e7972",
+      "score": 20,
+      "reasons": [
+        "+20 bare string"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:115265"
+    },
+    {
+      "method": "GET",
+      "url": "/engine.io",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:3506:17456"
+    },
+    {
+      "method": "GET",
+      "url": "/socket.io",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:3506:38066"
+    },
+    {
+      "method": "GET",
+      "url": "/search",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:7786"
+    },
+    {
+      "method": "GET",
+      "url": "/login",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:8313"
+    },
+    {
+      "method": "GET",
+      "url": "/accounting",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:8413"
+    },
+    {
+      "method": "GET",
+      "url": "/basket",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:8740"
+    },
+    {
+      "method": "GET",
+      "url": "/order-history",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:9972"
+    },
+    {
+      "method": "GET",
+      "url": "/recycle",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:10063"
+    },
+    {
+      "method": "GET",
+      "url": "/wallet",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:3799:10342"
+    },
+    {
+      "method": "GET",
+      "url": "/contact",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:4347:11388"
+    },
+    {
+      "method": "GET",
+      "url": "/complain",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:4347:11507"
+    },
+    {
+      "method": "GET",
+      "url": "/chatbot",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:4347:11588"
+    },
+    {
+      "method": "GET",
+      "url": "/about",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:4347:11696"
+    },
+    {
+      "method": "GET",
+      "url": "/photo-wall",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:4347:11784"
+    },
+    {
+      "method": "GET",
+      "url": "/deluxe-membership",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:4347:11874"
+    },
+    {
+      "method": "GET",
+      "url": "/score-board",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:4347:11995"
+    },
+    {
+      "method": "GET",
+      "url": "/register",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:6482:8954"
+    },
+    {
+      "method": "GET",
+      "url": "https://testnets.opensea.io/0x8343d2eb2B13A2495De435a1b15e85b98115Ce05",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6594:2733"
+    },
+    {
+      "method": "GET",
+      "url": "/coding-challenge",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment",
+        "also a client-side route"
+      ],
+      "location": "http://localhost:3000/main.js:6598:22349"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ethercluster.com/mordor",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:1:181780"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ethercluster.com/etc",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:1:182560"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ethercluster.com/kotti",
+      "score": 10,
+      "reasons": [
+        "+20 bare string",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:1:182754"
+    },
+    {
+      "method": "GET",
+      "url": "https://ipinfo.io/",
+      "score": 0,
+      "reasons": [
+        "+60 passed to an HTTP client",
+        "-80 no readable path segment"
+      ],
+      "location": "http://localhost:3000/scripts.js:1:15007"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.youtube.com/watch",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+10 has query or body parameters",
+        "-30 used for navigation or as a link",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000#inline-1:10:178"
+    },
+    {
+      "method": "GET",
+      "url": "https://angular.dev/best-practices/security",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 documentation or schema host"
+      ],
+      "location": "http://localhost:3000/chunk-ChpS9ZCw.js:4:14436"
+    },
+    {
+      "method": "GET",
+      "url": "http://www.w3.org/2000/svg",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 documentation or schema host"
+      ],
+      "location": "http://localhost:3000/chunk-ChpS9ZCw.js:4:29100"
+    },
+    {
+      "method": "GET",
+      "url": "http://www.w3.org/1998/Math/MathML",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 documentation or schema host"
+      ],
+      "location": "http://localhost:3000/chunk-ChpS9ZCw.js:4:29132"
+    },
+    {
+      "method": "GET",
+      "url": "http://www.w3.org/1999/xhtml",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 documentation or schema host"
+      ],
+      "location": "http://localhost:3000/chunk-ChpS9ZCw.js:4:94027"
+    },
+    {
+      "method": "GET",
+      "url": "http://www.w3.org/1999/xlink",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 documentation or schema host"
+      ],
+      "location": "http://localhost:3000/chunk-ChpS9ZCw.js:4:94064"
+    },
+    {
+      "method": "GET",
+      "url": "http://www.w3.org/XML/1998/namespace",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 documentation or schema host"
+      ],
+      "location": "http://localhost:3000/chunk-ChpS9ZCw.js:4:94099"
+    },
+    {
+      "method": "GET",
+      "url": "http://www.w3.org/2000/xmlns/",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 documentation or schema host"
+      ],
+      "location": "http://localhost:3000/chunk-ChpS9ZCw.js:4:94144"
+    },
+    {
+      "method": "GET",
+      "url": "/()",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-60 characters unusual in an API path",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-DUxhVIAN.js:1:4809"
+    },
+    {
+      "method": "GET",
+      "url": "/{id}()",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-60 characters unusual in an API path"
+      ],
+      "location": "http://localhost:3000/chunk-DUxhVIAN.js:1:35824"
+    },
+    {
+      "method": "GET",
+      "url": "/(",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-60 characters unusual in an API path",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-DUxhVIAN.js:1:36770"
+    },
+    {
+      "method": "GET",
+      "url": "https://js.maxmind.com/js/apis/geoip2/v2.1/geoip2.js",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 static asset or source file"
+      ],
+      "location": "http://localhost:3000/scripts.js:1:15543"
+    },
+    {
+      "method": "GET",
+      "url": "/{host}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment"
+      ],
+      "location": "http://localhost:3000/main.js:3506:24567"
+    },
+    {
+      "method": "GET",
+      "url": "/profile",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-30 used as text or in a comparison",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:3799:6870"
+    },
+    {
+      "method": "GET",
+      "url": "/dataerasure",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-30 used as text or in a comparison",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:3799:6942"
+    },
+    {
+      "method": "GET",
+      "url": "https://ponzico.win/ponzico.pdf",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 static asset or source file",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6429:2954"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.sec.gov/investor/alerts/ia_virtualcurrencies.pdf",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 static asset or source file"
+      ],
+      "location": "http://localhost:3000/main.js:6429:3121"
+    },
+    {
+      "method": "GET",
+      "url": "/160",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6449:6264"
+    },
+    {
+      "method": "GET",
+      "url": "/20",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6457:7414"
+    },
+    {
+      "method": "GET",
+      "url": "/40",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6457:7741"
+    },
+    {
+      "method": "GET",
+      "url": "/6",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6506:3432"
+    },
+    {
+      "method": "GET",
+      "url": "/5",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6522:1539"
+    },
+    {
+      "method": "GET",
+      "url": "/16",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6550:8218"
+    },
+    {
+      "method": "GET",
+      "url": "/10",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6554:2244"
+    },
+    {
+      "method": "GET",
+      "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part3/donations.html",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 static asset or source file"
+      ],
+      "location": "http://localhost:3000/main.js:6554:12450"
+    },
+    {
+      "method": "GET",
+      "url": "https://mastodonshare.com/",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+10 has query or body parameters",
+        "-80 no readable path segment",
+        "-40 base URL prefix only"
+      ],
+      "location": "http://localhost:3000/main.js:6586:1487"
+    },
+    {
+      "method": "GET",
+      "url": "/2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/main.js:6602:1444"
+    },
+    {
+      "method": "GET",
+      "url": "/assets/public/images/hackingInstructor.png",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 static asset or source file",
+        "-30 used for navigation or as a link"
+      ],
+      "location": "http://localhost:3000/hacking-instructor-DbmTMcjp.js:1:5215"
+    },
+    {
+      "method": "GET",
+      "url": "https://binaries.soliditylang.org/bin/soljson-v0.8.21+commit.d9974bed.js",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 static asset or source file"
+      ],
+      "location": "http://localhost:3000/web3-sandbox.module-DhjOzxRO.js:8:518"
+    },
+    {
+      "method": "GET",
+      "url": "https://youtube.com/embed/{src}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-30 used for navigation or as a link",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/about.component-IIqZi-j4.js:1:8534"
+    },
+    {
+      "method": "GET",
+      "url": "https://img.youtube.com/vi/{src}/default.jpg",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+10 templated path parameter",
+        "-80 static asset or source file"
+      ],
+      "location": "http://localhost:3000/about.component-IIqZi-j4.js:1:8593"
+    },
+    {
+      "method": "GET",
+      "url": "https://player.vimeo.com/video/{src}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-100 MIME type",
+        "-30 used for navigation or as a link",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/about.component-IIqZi-j4.js:1:8710"
+    },
+    {
+      "method": "GET",
+      "url": "https://vumbnail.com/{id}.jpg",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 static asset or source file",
+        "-80 no readable path segment"
+      ],
+      "location": "http://localhost:3000/about.component-IIqZi-j4.js:1:8843"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-mainnet.alchemyapi.io/v2/{id}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:114874"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-goerli.g.alchemy.com/v2/{id}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:114874"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-sepolia.g.alchemy.com/v2/{id}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:114874"
+    },
+    {
+      "method": "GET",
+      "url": "/v3/",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 no readable path segment",
+        "-30 used as text or in a comparison",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:126298"
+    },
+    {
+      "method": "GET",
+      "url": "https://mainnet.infura.io/v3/{projectId}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:127773"
+    },
+    {
+      "method": "GET",
+      "url": "https://goerli.infura.io/v3/{projectId}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:127773"
+    },
+    {
+      "method": "GET",
+      "url": "https://sepolia.infura.io/v3/{projectId}",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "+40 API-style path",
+        "-80 no readable path segment",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:2:127773"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-mainnet.alchemyapi.io/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91300"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-ropsten.alchemyapi.io/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91347"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-rinkeby.alchemyapi.io/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91394"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-goerli.alchemyapi.io/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91440"
+    },
+    {
+      "method": "GET",
+      "url": "https://eth-kovan.alchemyapi.io/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91484"
+    },
+    {
+      "method": "GET",
+      "url": "https://opt-mainnet.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91530"
+    },
+    {
+      "method": "GET",
+      "url": "https://opt-kovan.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91583"
+    },
+    {
+      "method": "GET",
+      "url": "https://opt-goerli.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91635"
+    },
+    {
+      "method": "GET",
+      "url": "https://polygon-mainnet.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91681"
+    },
+    {
+      "method": "GET",
+      "url": "https://polygon-mumbai.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91738"
+    },
+    {
+      "method": "GET",
+      "url": "https://arb-mainnet.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91789"
+    },
+    {
+      "method": "GET",
+      "url": "https://arb-rinkeby.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91844"
+    },
+    {
+      "method": "GET",
+      "url": "https://arb-goerli.g.alchemy.com/v2",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-40 base URL prefix only",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-efcD3uPo.js:4:91898"
+    },
+    {
+      "method": "GET",
+      "url": "/*",
+      "score": 0,
+      "reasons": [
+        "+20 bare string",
+        "-80 no readable path segment",
+        "-60 characters unusual in an API path",
+        "-10 single segment"
+      ],
+      "location": "http://localhost:3000/chunk-DLd71CGW.js:34:2147"
+    }
+  ],
+  "warnings": [
+    "Scripts on other hosts were skipped (add with --scope): js.maxmind.com",
+    "Other hosts, left out of the Burp export (add with --scope): api.ipinfodb.com, arb1.arbitrum.io, binaries.soliditylang.org, eth-goerli.gateway.pokt.network and 4 more, see the report"
+  ]
+}
