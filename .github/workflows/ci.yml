@@ -27,3 +27,10 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: mypy
       - run: pytest -n auto
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose run --rm demo | tee scan.txt
+      - run: grep -q "98 endpoints" scan.txt

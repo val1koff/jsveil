@@ -4,7 +4,10 @@
 and gives you a clean map of the API behind the frontend: endpoints, methods, parameters and possible
 secrets, ready to import into Burp Suite.
 
-![jsveil scanning the bundled demo app](docs/demo.svg)
+![jsveil maps OWASP Juice Shop and replays the requests through a proxy](docs/demo.gif)
+
+*A real run against [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/): 98 endpoints in a few seconds,
+94 of them confirmed against the server's own source. [See the full report](examples/README.md).*
 
 The usual way to do this is a regex over the bundle. That finds `/api/users`, but also `MM/DD/YYYY`,
 `image/svg+xml` and `America/New_York`, and it misses everything that is put together at run time.
@@ -22,12 +25,32 @@ l(user.id, "owner");
 PATCH /api/v2/users/{userId}/role    body: role = "owner", notify = true
 ```
 
+## Try it in one command
+
+With Docker, this starts Juice Shop on your machine as a legal target and scans it:
+
+```bash
+git clone https://github.com/val1koff/jsveil && cd jsveil && docker compose run --rm demo
+```
+
+`docker compose down` stops the target again.
+
 ## Install
 
-Python 3.10 or newer.
+With Python 3.10 or newer:
 
 ```bash
 pipx install git+https://github.com/val1koff/jsveil
+```
+
+Or as a container, from the cloned folder. Results land in `./out`:
+
+```bash
+docker build -t jsveil .
+```
+
+```bash
+docker run --rm -t -u "$(id -u):$(id -g)" -v "$PWD:/work" jsveil scan https://app.example.com -o out
 ```
 
 ## Use
@@ -116,33 +139,54 @@ use a local model if the engagement forbids sharing code.
 
 ## How it works
 
-```
-fetch ──► parse ──► evaluate ──► extract ──► score ──► export
-HTML,     tree-     constants,   fetch, XHR,  rules,    OpenAPI,
-chunks,   sitter,   wrappers,    axios-like   optional  Burp scope,
-source    scopes    modules      clients,     LLM       Markdown,
-maps                             GraphQL, WS            JSON
+```mermaid
+flowchart TB
+    T([Target: URL or folder]) --> A
+
+    subgraph A [1. Collect]
+        direction LR
+        F[Crawler] --> C[Scripts, lazy chunks,<br/>source maps]
+    end
+
+    subgraph U [2. Understand]
+        direction LR
+        P[Parser<br/>AST, scopes, modules] --> E[Evaluator<br/>constants, wrappers, classes]
+        E --> X[Extractor<br/>requests, parameters, secrets]
+    end
+
+    subgraph N [3. Filter noise]
+        direction LR
+        S[Scoring rules<br/>0 to 100, with reasons] <-. borderline cases .-> L[[Language model<br/>optional]]
+    end
+
+    A --> U --> N
+    N --> O[OpenAPI + scope]
+    N --> R[Report<br/>Markdown, JSON]
+    O -- import --> B([Burp Suite])
+    R -- jsveil replay --> B
 ```
 
 - **Discovery** follows script tags, preloads, static and dynamic imports, Vite preload lists and webpack's
   chunk-name function, and uses original sources when a source map is published.
 - **Evaluation** folds constants, templates, `concat`, `URLSearchParams`, `FormData` and object spreads. When
   a URL depends on a function parameter, it is worked out again from each call site, through wrappers,
-  classes with inheritance, ES modules and webpack modules.
+  classes with inheritance, Angular's dependency injection, ES modules and webpack modules.
 - **Nothing from the target is executed.** Bundles are only parsed.
 
 ### On real applications
 
-Published npm packages of open-source frontends, version as noted, on a 4-core machine:
-
-| Bundle | Size | Scripts | Endpoints | Filtered | Time |
+| Application | Size | Scripts | Endpoints | Filtered | Time |
 |---|---|---|---|---|---|
-| flowise-ui 3.1.4 | 9.7 MB | 335 | 249 | 332 | 8 s |
-| n8n-editor-ui 3.7.2 | 29 MB | 686 | 846 | 397 | 35 s |
+| OWASP Juice Shop 20.5.0 (Angular) | 3 MB | 20 | 98 | 91 | 4 s |
+| flowise-ui 3.1.4 (React) | 9.7 MB | 335 | 249 | 334 | 8 s |
+| n8n-editor-ui 3.7.2 (Vue) | 29 MB | 686 | 846 | 397 | 35 s |
 
-For comparison, a plain regex for quoted paths matches 1,434 distinct strings in flowise-ui. As a check for misses,
-225 direct `client.get("/...")`-style calls were pulled out of that bundle separately, and all of them are in the map.
-There is no ground truth for the rest, so treat the numbers as an indication and not as measured accuracy.
+Measured on a 4-core machine; the last two are the published npm packages.
+
+**Juice Shop** is checked against the server's source: 94 of 98 endpoints are registered routes, and the
+[example](examples/README.md) explains the other four and what was missed.
+**Flowise** is checked for misses only: 225 direct `client.get("/...")`-style calls were pulled out of the bundle
+separately, and all of them are in the map. A plain regex for quoted paths matches 1,434 distinct strings there.
 
 The test suite builds one demo app with esbuild, Vite and webpack and expects the same map from all three.
 
