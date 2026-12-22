@@ -18,6 +18,7 @@ _GENERIC = {
     "param", "this", "value", "arg", "args", "data", "key", "item", "props", "params", "e", "id", "toString",
     "encodeURIComponent", "current", "input", "path", "url", "endpoint", "uri", "href", "string", "str",
     "get", "call", "apply", "substr", "substring", "split", "at", "find", "map", "pop", "shift",
+    "parseInt", "parseFloat", "Number", "String", "number", "getItem",
 }  # fmt: skip
 
 
@@ -136,7 +137,7 @@ def parse_url(value: Value, query_params: Callable[[Hole], list[Param]]) -> Pars
 
     # -- path ---------------------------------------------------------------
     if not path.startswith("/"):
-        path = "/" + path.removeprefix("./")
+        path = "/" + re.sub(r"^(?:\.{1,2}/)+", "", path)
     segments: list[str] = []
     taken: set[str] = set()
     previous = ""

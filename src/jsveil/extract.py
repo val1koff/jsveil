@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 
 from jsveil.evaluate import Env, Hole, Program, Ref, Value, literal, string_value
-from jsveil.jsmodel import Func, Scope
+from jsveil.jsmodel import STRINGS, Func, Scope
 from jsveil.models import Endpoint, Location, Param, merge_params
 from jsveil.normalize import VERSION_SEGMENT, ParsedUrl, is_minified, parse_url, path_shape
 
@@ -36,6 +36,7 @@ _PATHLIKE = re.compile(r"^(?:https?:/)?/|^(?:api|rest|graphql|v\d+)/", re.I)
 _MAX_EXPANSIONS = 40_000
 _MAX_PER_REQUEST = 10_000
 _ENRICH_SITES = 5
+_FRUITLESS = 300  # give up on `x.get(key)` after this many callers without a URL: it is a Map or a cache
 _COLLECTIONS = {
     "Map", "Set", "WeakMap", "WeakSet", "URLSearchParams", "Headers", "FormData", "LRUCache", "Cache", "QuickLRU",
 }  # fmt: skip
@@ -64,6 +65,7 @@ class Extractor:
         self.global_base: Value | None = None
         self.expansions = 0
         self.allowance = 0
+        self.trial: tuple[int, int] | None = None
         self.handled: set[int] = set()
 
     @property
@@ -163,12 +165,12 @@ class Extractor:
         return None
 
     def _verb_call(self, ref: Ref, obj: Ref, name: str, args: list[Ref]) -> Request | None:
-        """client.get(url, config), client.post(url, data, config), client.request("GET", url)."""
+        """client.get(url, config), client.post(url, data, config), client.request("GET", url, {body})."""
         if name == "request":
             verb = string_value(args[0])
             if verb is None or verb.upper() not in METHODS or len(args) < 2:
                 return None
-            return Request(".request", ref, args[1], verb.upper(), None, args[2] if len(args) > 2 else None)
+            return Request(".request", ref, args[1], verb.upper(), args[2] if len(args) > 2 else None)
         if args[0].type in ("number", "object", "array", *("arrow_function", "function_expression")):
             return None
         method = VERBS[name]
@@ -245,6 +247,7 @@ class Extractor:
         if req.sink.startswith(".") and req.receiver is not None and self._is_collection(req.receiver):
             return  # new Map().get(key)
         self.allowance = min(_MAX_EXPANSIONS, self.expansions + _MAX_PER_REQUEST)
+        self.trial = (self.expansions + _FRUITLESS, len(self.found)) if req.sink.startswith(".") else None
         self._expand(req, {}, None, (req.node.scope,))
 
     def _is_collection(self, receiver: Ref) -> bool:
@@ -275,7 +278,7 @@ class Extractor:
                 if complete:
                     sites = sites[:_ENRICH_SITES]
                 for call in sites:
-                    if self.expansions >= self.allowance:
+                    if self.expansions >= self.allowance or self._fruitless():
                         break
                     self.expansions += 1
                     args = call.args()
@@ -292,6 +295,9 @@ class Extractor:
         keep = [e for e in endpoints if not (expanded and self._is_wrapper(e))]
         self.found.extend(keep)
         return bool(keep) or expanded
+
+    def _fruitless(self) -> bool:
+        return self.trial is not None and self.expansions >= self.trial[0] and len(self.found) == self.trial[1]
 
     @staticmethod
     def _is_wrapper(e: Endpoint) -> bool:
@@ -312,7 +318,7 @@ class Extractor:
         free = list(self.p.free)
         if req.sink.startswith(".") and req.base is None:
             # Map.get("a/b"), headers.get("content-type"): only URL-looking arguments count.
-            values = [v for v in values if self._looks_like_url(v)]
+            values = [v for v in values if self._looks_like_url(v) or self._is_dot_relative(v)]
             if not values:
                 self.p.touched = touched
                 return [], free
@@ -371,6 +377,11 @@ class Extractor:
         if isinstance(value[0], str):
             return _PATHLIKE.search(value[0]) is not None
         return len(value) > 1 and isinstance(value[1], str) and value[1].startswith("/")
+
+    @staticmethod
+    def _is_dot_relative(value: Value) -> bool:
+        """``./rest/user``: what a client built for the page's own directory sends (hostServer = ".")."""
+        return bool(value) and isinstance(value[0], str) and value[0].startswith(("./", "../"))
 
     def _apply_base(self, parsed: ParsedUrl, base: Ref | None, value: Value) -> None:
         candidates = self.p.strings(base) if base is not None else []
@@ -472,6 +483,7 @@ class Extractor:
 
     def _body(self, ref: Ref) -> tuple[list[Param], str | None]:
         """Fields of a request body, looking through JSON.stringify, FormData and URLSearchParams."""
+        ref = self.p.origin(ref)
         if ref.type == "identifier" and (b := ref.scope.lookup(ref.text)) is not None and b.fields:
             multipart = any("FormData" in s.module.text(n) for n, s, _ in b.inits)
             params = [self._typed(k, "body", Ref(v, s), 1) if v else Param(k, "body") for k, v, s in b.fields]
@@ -509,6 +521,8 @@ class Extractor:
                 values = self.p.strings(Ref(top, scope))
                 self.p.touched = saved
                 for value in values[:3]:
+                    if self._is_dot_relative(value) and top.type not in STRINGS:
+                        value = (str(value[0]).lstrip("."), *value[1:])  # "." + "/upload", not "./module"
                     if not self._looks_like_url(value):
                         continue
                     if context in _NAV_CALLEES or context in ("to", "href"):

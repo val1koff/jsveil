@@ -51,6 +51,7 @@ _NAV_CONTEXT = {
     "to", "href", "push", "navigate", "redirect", "redirectTo", "icon", "src", "image", "img", "logo", "link",
     "docs", "docsUrl", "documentation", "homepage", "help", "helpUrl", "import", "require", "logoUrl", "iconUrl",
 }  # fmt: skip
+_URL_CONTEXT = {"url", "uri", "endpoint", "apiUrl", "uploadUrl", "uploadURL", "serverUrl"}
 _TEST_CONTEXT = {
     "test", "match", "startsWith", "endsWith", "includes", "indexOf", "split", "replace", "join", "Error", "error",
     "warn", "log", "invariant", "TypeError", "t", "describe", "querySelector", "RegExp", "description", "title",
@@ -107,6 +108,7 @@ RULES: list[Rule] = [
     Rule(50, "request config with an unknown method", lambda e: not _bare(e) and e.method_inferred),
     Rule(20, "bare string", _bare),
     # What it looks like
+    Rule(30, "value of a url option", lambda e: _bare(e) and not e.origin and e.context in _URL_CONTEXT),
     Rule(40, "API-style path", lambda e: _API.search(e.path) or hostname(e.origin).startswith("api.")),
     Rule(20, "server-side extension", lambda e: _BACKEND_EXT.search(e.path)),
     Rule(10, "writes data", lambda e: e.method in ("POST", "PUT", "PATCH", "DELETE")),
@@ -170,7 +172,7 @@ def tags(e: Endpoint) -> list[str]:
         out.append("websocket")
     for p in e.params:
         if p.location == "query" and re.fullmatch(
-            r"(?:redirect|return|next|callback|continue|dest|url|uri|target)(?:_?(?:url|uri|to|path))?",
+            r"(?:redirect|return|next|callback|continue|dest|url|uri|target|to)(?:_?(?:url|uri|to|path))?",
             p.name,
             re.I,
         ):

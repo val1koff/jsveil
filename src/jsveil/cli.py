@@ -164,7 +164,9 @@ def run_replay(args: argparse.Namespace) -> int:
         return 0
 
     def show(r: replay.PlannedRequest, outcome: str) -> None:
-        console.print(f"{outcome:>8}  {r.method} {terminal.clean(r.url)}", markup=False, highlight=False)
+        console.print(
+            f"{outcome:>8}  {r.method} {terminal.clean(r.url)}", markup=False, highlight=False, soft_wrap=True
+        )
 
     answered = replay.run(requests, args.proxy, _headers(args.header), args.delay, show)
     console.print(f"{answered} of {len(requests)} requests answered via {args.proxy}, {skipped} endpoints not sent")

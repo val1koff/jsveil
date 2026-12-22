@@ -78,6 +78,7 @@ def _classify(report: Report, endpoints: list[Endpoint], options: Options) -> No
     unknown = [h for h in hosts if not noise.is_third_party(h)]
     if unknown and scope.base_host:
         report.warnings.append(
-            "Hosts outside the target's domain, left out of the Burp export (add with --scope): "
-            + ", ".join(unknown[:12])
+            "Other hosts, left out of the Burp export (add with --scope): "
+            + ", ".join(unknown[:4])
+            + (f" and {len(unknown) - 4} more, see the report" if len(unknown) > 4 else "")
         )

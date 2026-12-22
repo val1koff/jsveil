@@ -146,6 +146,15 @@ class Program:
             for local, b in m.root.bindings.items():
                 if b.imported is not None:
                     self.import_aliases.setdefault(b.imported[1], set()).add(local)
+        self._calls_opaque = False
+        self._factories: dict[int, list[Ref]] | None = None
+        self.late_props: dict[int, dict[str, tuple[Node, Scope]]] = {}  # object literal -> later writes
+        for m in modules:
+            for cls in m.classes.values():
+                for name, written in cls.field_props.items():
+                    for node, _ in cls.fields.get(name, []):
+                        if node.type == "object":
+                            self.late_props[node.id] = written
         self.free: set[Func] = set()  # functions whose parameters stayed unknown
         self.touched: set[tuple[str, int]] = set()  # literals used so far
         self.budget = 0
@@ -295,15 +304,31 @@ class Program:
             values.append(r.text if v is None and r.type == "number" else v)
         return None if None in values else values[0] == values[1]
 
+    @staticmethod
+    def _bound(b: Binding, args: list[Ref], ref: Ref) -> Ref:
+        """The argument passed for parameter ``b``. It may mention parameters known further out."""
+        assert b.func is not None
+        arg = args[b.index]
+        outer = {k: v for k, v in ref.env.items() if k != b.func.node.id}
+        return Ref(arg.node, arg.scope, {**outer, **arg.env}) if outer else arg
+
+    def origin(self, ref: Ref) -> Ref:
+        """Follow parameters back to the variable a caller passed, without evaluating it."""
+        for _ in range(12):
+            b = ref.scope.lookup(ref.text) if ref.type == "identifier" else None
+            if b is None or b.kind != "param" or b.func is None or b.path or b.fields:
+                break
+            args = ref.env.get(b.func.node.id)
+            if args is None or b.index >= len(args):
+                break
+            ref = self._bound(b, args, ref)
+        return ref
+
     def resolve_binding(self, b: Binding, ref: Ref, depth: int) -> list[Ref]:
         if b.kind == "param" and b.func is not None:
             args = ref.env.get(b.func.node.id)
             if args is not None and b.index < len(args):
-                arg = args[b.index]
-                # The argument may mention parameters of the caller, which are known further out.
-                outer = {k: v for k, v in ref.env.items() if k != b.func.node.id}
-                if outer:
-                    arg = Ref(arg.node, arg.scope, {**outer, **arg.env})
+                arg = self._bound(b, args, ref)
                 if not b.path:
                     return self.resolve(arg, depth + 1)
                 found = self.follow(self.resolve(arg, depth + 1), b.path, depth)
@@ -402,13 +427,63 @@ class Program:
             if wp is not None and name in wp.webpack_exports:
                 node, scope = wp.webpack_exports[name]
                 return self.resolve(Ref(node, scope), depth + 1)
+            service = self._injected(ref, depth)
+            if service is not None:
+                return self._class_member(service, name, ref.env, depth)
+            args = ref.args()
+            if len(args) > 1 and args[0].type == "object":
+                for o in self.objects(ref, depth):
+                    found = self.props(o, depth, only=name).get(name)
+                    if found is not None:
+                        return self.resolve(found, depth + 1)
         b2 = ref.module.object_binding.get(ref.node.id)
         if b2 is not None and name in b2.props:
             node, scope = b2.props[name]
             return self.resolve(Ref(node, scope, ref.env), depth + 1)
         return []
 
+    @property
+    def factories(self) -> dict[int, list[Ref]]:
+        """Classes built by Angular's injector, with what it passes to their constructor.
+
+        Every injectable is compiled to ``static ɵfac = t => new (t || Service)(inject(Dep), ...)``.
+        """
+        if self._factories is None:
+            self._factories = {}
+            saved, saved_free = self.budget, set(self.free)
+            for m in self.modules:
+                for node, scope in m.calls:
+                    ctor = node.child_by_field_name("constructor")
+                    if ctor is None or ctor.type != "parenthesized_expression" or not ctor.named_children:
+                        continue
+                    choice = Ref(ctor.named_children[0], scope)
+                    fallback = choice.child("right")
+                    if choice.type != "binary_expression" or self._operator(choice) != "||" or fallback is None:
+                        continue
+                    self.budget = 50
+                    for r in self.resolve(fallback):
+                        if r.node.id in r.module.classes:
+                            self._factories.setdefault(r.node.id, Ref(node, scope).args())
+            self.budget, self.free = saved, saved_free
+        return self._factories
+
+    def _injected(self, ref: Ref, depth: int) -> Cls | None:
+        """The service behind ``inject(Service)``, whatever the minifier called ``inject``."""
+        if not self.factories:
+            return None
+        args = ref.args()
+        if not 1 <= len(args) <= 2 or args[0].type not in ("identifier", "member_expression"):
+            return None
+        for r in self.resolve(args[0], depth + 1):
+            if r.node.id in self.factories:
+                return r.module.classes.get(r.node.id)
+        return None
+
     def _class_member(self, cls: Cls, name: str, env: Env, depth: int) -> list[Ref]:
+        provided = self.factories.get(cls.node.id)
+        init = cls.methods.get("constructor")
+        if provided and init is not None and init.node.id not in env:
+            env = {**env, init.node.id: provided}
         method = cls.methods.get(name)
         if method is not None:
             return [Ref(method.node, method.scope, env)]
@@ -450,11 +525,27 @@ class Program:
         if b is not None:
             for k, (node, scope) in b.props.items():
                 out.setdefault(k, Ref(node, scope, ref.env))
+        for k, (node, scope) in self.late_props.get(ref.node.id, {}).items():
+            out.setdefault(k, Ref(node, scope, ref.env))
         return out if only is None else {k: v for k, v in out.items() if k == only}
+
+    def _signal(self, ref: Ref, depth: int) -> list[Ref]:
+        """``this.form()`` reads a signal. Returns the initial value in ``this.form = signal({...})``."""
+        getter = ref.child("function") if ref.type == "call_expression" else None
+        if getter is None or getter.type != "member_expression" or ref.args():
+            return []
+        self._calls_opaque = True
+        found = self.resolve(getter, depth + 1)
+        self._calls_opaque = False
+        return [g.args()[0] for g in found if g.type == "call_expression" and g.args()]
 
     def objects(self, ref: Ref, depth: int = 0) -> list[Ref]:
         """Object literals behind an expression, looking through Object.assign and spread helpers."""
         out: list[Ref] = []
+        for initial in self._signal(ref, depth) if depth < 6 else []:
+            out.extend(self.objects(initial, depth + 2))
+        if out:
+            return out[:MAX_ALTERNATIVES]
         for r in self.resolve(ref, depth + 1):
             if r.type == "object":
                 out.append(r)
@@ -563,18 +654,31 @@ class Program:
             if obj is not None and obj.text == "Object" and callee.text in ("Object.freeze", "Object.seal"):
                 args = ref.args()
                 return self.resolve(args[0], depth + 1) if args else []
-        if self._webpack_require(ref, depth) is not None:
+        if self._webpack_require(ref, depth) is not None or self._injected(ref, depth) is not None:
             return [ref]
+        if self._calls_opaque:
+            return []
         out: list[Ref] = []
         for func in self.callees(ref, depth)[:2]:
             if func.node.id in ref.env:  # recursion
                 continue
-            env = {**ref.env, func.node.id: ref.args()}
+            args = ref.args()
+            if len(args) > 1 and args[0].type == "object" and self._returns_first_param(func):
+                return [ref]  # a compiled `{...a, ...b}`: objects() merges the arguments
+            env = {**ref.env, func.node.id: args}
             for node, scope in func.returns[:4]:
                 r = Ref(node, scope, env)
                 if not _is_undefined(r):
                     out.extend(self.resolve(r, depth + 2))
         return out[:MAX_ALTERNATIVES]
+
+    @staticmethod
+    def _returns_first_param(func: Func) -> bool:
+        for node, scope in func.returns:
+            b = scope.lookup(func.module.text(node)) if node.type == "identifier" else None
+            if b is not None and b.kind == "param" and b.func is func and b.index == 0 and not b.path:
+                return True
+        return False
 
     def call_sites(self, func: Func, limit: int = 2000) -> list[Ref]:
         """Every call in the program that provably reaches ``func``."""

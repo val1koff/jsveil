@@ -51,6 +51,7 @@ class Cls:
     methods: dict[str, Func] = field(default_factory=dict)
     fields: dict[str, list[tuple[Node, Scope]]] = field(default_factory=dict)
     superclass: Node | None = None
+    field_props: dict[str, dict[str, tuple[Node, Scope]]] = field(default_factory=dict)  # this.form.email = ...
 
 
 @dataclass(eq=False)
@@ -412,6 +413,10 @@ class _Indexer:
                 self.pending_props.append((scope, self.text(obj), name, right))
             elif obj.type == "this" and scope.cls is not None:
                 scope.cls.fields.setdefault(name, []).append((right, scope))
+            elif obj.type == "member_expression" and scope.cls is not None:
+                owner, inner = obj.child_by_field_name("object"), obj.child_by_field_name("property")
+                if owner is not None and inner is not None and owner.type == "this":
+                    scope.cls.field_props.setdefault(self.text(inner), {}).setdefault(name, (right, scope))
             if name in ("baseURL", "baseUrl", "u", "p"):
                 self.m.member_assigns.setdefault(name, []).append((obj, right, scope))
 
